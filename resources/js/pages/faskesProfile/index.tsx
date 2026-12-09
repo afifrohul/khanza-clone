@@ -17,7 +17,7 @@ export default function Index({ faskes_profile }: FaskesProfileProps) {
                             <img
                                 src={`/assets/${faskes_profile.logo}`}
                                 alt="image"
-                                className="w-20"
+                                className="h-20 border p-2"
                             />
                             <div className="text-sm mt-4">
                                 <table>

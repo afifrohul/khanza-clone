@@ -14,16 +14,16 @@ class FaskesProfileSeeder extends Seeder
     {
         $profiles = [
             [
-                'nama_faskes' => 'Klinik A',
-                'kode_faskes_bpjs' => fake()->numerify(),
-                'kode_faskes_kemenkes' => fake()->numerify(),
-                'ihs_organization_id' => fake()->numerify(),
+                'nama_faskes' => 'Klinik Adijaya Makmur Sentosa',
+                'kode_faskes_bpjs' => fake()->numerify('ID-######'),
+                'kode_faskes_kemenkes' => fake()->numerify('ID-#######'),
+                'ihs_organization_id' => fake()->numerify('ID-########'),
                 'alamat' => 'JL SUDIRMAN No. 01',
                 'kota' => 'Jember',
                 'provinsi' => 'Jawa Timur',
                 'no_telp' => '081778653391',
-                'email' => 'clinic@example.com',
-                'logo' => '', 
+                'email' => 'clinic.adijayams@gmail.com',
+                'logo' => 'default.png', 
             ]
         ];
 

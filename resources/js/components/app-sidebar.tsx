@@ -2,6 +2,7 @@ import { Link } from "@inertiajs/react";
 import {
     CreditCard,
     FileUser,
+    Hospital,
     LayoutGrid,
     Pill,
     SquareUserRound,
@@ -38,7 +39,7 @@ const masterDataNavItems: NavItem[] = [
     {
         title: "Faskes Profile",
         href: "/faskes-profiles",
-        icon: LayoutGrid,
+        icon: Hospital,
     },
     {
         title: "Role & Permission",
