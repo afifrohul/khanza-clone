@@ -2,11 +2,11 @@ import { Head } from "@inertiajs/react";
 import type { FaskesProfile } from "../../types/data";
 import EditButton from "../../components/button/edit-button";
 
-interface FaskesProfileProps {
+interface FaskesProfileIndexProps {
     faskes_profile: FaskesProfile;
 }
 
-export default function Index({ faskes_profile }: FaskesProfileProps) {
+export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
     return (
         <>
             <Head title="Faskes Profile" />

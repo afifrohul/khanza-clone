@@ -18,7 +18,7 @@ class FaskesProfileController extends Controller
 
             return Inertia::render('faskesProfile/index', compact('faskes_profile'));
         } catch (\Exception $e) {
-            Log::error('Error loaing faskes profile: ' . $e->getMessage());
+            Log::error('Error loading faskes profile: ' . $e->getMessage());
 
             Inertia::flash('toast', [
                 'type' => 'error',
