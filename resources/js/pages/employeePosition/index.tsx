@@ -1,5 +1,4 @@
 import { Head } from "@inertiajs/react";
-import EditButton from "../../components/button/edit-button";
 import type { EmployeePosition, Pagination } from "../../types/data";
 import TableEmployeePosition from "./partials/tableEmployeePosition";
 

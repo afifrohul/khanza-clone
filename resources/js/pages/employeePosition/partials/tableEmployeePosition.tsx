@@ -76,7 +76,7 @@ export default function TableEmployeePosition({
                     />
                     <DeleteButton
                         url={`/employee-positions/${row.original.id}`}
-                        confirmMessage="Are you sure to delete this habit?"
+                        confirmMessage="Apa anda yakin menghapus posisi pegawai ini?"
                     />
                 </div>
             ),

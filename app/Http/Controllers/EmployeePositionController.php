@@ -20,7 +20,7 @@ class EmployeePositionController extends Controller
             $raw_employee_positions = EmployeePosition::query();
 
             if ($search != '') {
-                $categories->whereRaw(
+                $raw_employee_positions->whereRaw(
                     'LOWER(nama_posisi) LIKE ?',
                     ['%' . strtolower($search) . '%']
                 );

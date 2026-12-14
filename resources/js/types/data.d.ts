@@ -15,6 +15,15 @@ export type FaskesProfile = {
     updated_at?: string;
 };
 
+export type User = {
+    id: number;
+    name: string;
+    email: string;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
 export type EmployeePosition = {
     id: number;
     nama_posisi: string;
