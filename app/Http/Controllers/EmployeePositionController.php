@@ -46,17 +46,48 @@ class EmployeePositionController extends Controller
         }
     }
 
-    public function edit($id)
+    public function create()
     {
+        return Inertia::render('employeePosition/create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nama_posisi' => 'required|min:3',
+        ]);
+
         try {
-            $faskes_profile = FaskesProfile::findOrFail($id);
-            return Inertia::render('faskesProfile/edit', compact('faskes_profile'));
+
+            $employee_position = new EmployeePosition();
+            $employee_position->nama_posisi = $request->nama_posisi;
+            $employee_position->save();
+
+
+            return redirect()->route('employee-positions.index')->with('success', 'Employee position created successfully.');
         } catch (\Exception $e) {
-            Log::error('Error loading faskes profile for edit: ' . $e->getMessage());
+            Log::error('Error storing employee position: ' . $e->getMessage());
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Faskes profile not found.',
+                'message' => 'Failed to create employee position.',
+            ]);
+
+            return back();
+        }
+    } 
+
+    public function edit($id)
+    {
+        try {
+            $employee_position = EmployeePosition::findOrFail($id);
+            return Inertia::render('employeePosition/edit', compact('employee_position'));
+        } catch (\Exception $e) {
+            Log::error('Error loading employee position for edit: ' . $e->getMessage());
+
+            Inertia::flash('toast', [
+                'type' => 'error',
+                'message' => 'Employee position not found.',
             ]);
 
             return back();
@@ -66,44 +97,53 @@ class EmployeePositionController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'nama_faskes' => 'required|string',
-            'alamat' => 'required|string',
-            'kota' => 'required|string',
-            'provinsi' => 'required|string',
-            'email' => 'required|string',
-            'no_telp' => 'required|string',
-            'kode_faskes_bpjs' => 'string',
-            'kode_faskes_kemenkes' => 'string',
-            'ihs_organization_id' => 'string'
+            'nama_posisi' => 'required|string',
 
         ]);
 
         try {
-            $faskes_profile = FaskesProfile::findOrFail($id);
-            $faskes_profile->nama_faskes = $request->nama_faskes;
-            $faskes_profile->alamat = $request->alamat;
-            $faskes_profile->kota = $request->kota;
-            $faskes_profile->provinsi = $request->provinsi;
-            $faskes_profile->email = $request->email;
-            $faskes_profile->no_telp = $request->no_telp;
-            $faskes_profile->kode_faskes_bpjs = $request->kode_faskes_bpjs;
-            $faskes_profile->kode_faskes_kemenkes = $request->kode_faskes_kemenkes;
-            $faskes_profile->ihs_organization_id = $request->ihs_organization_id;
-            $faskes_profile->save();
+            $employee_position = EmployeePosition::findOrFail($id);
+            $employee_position->nama_posisi = $request->nama_posisi;
+            $employee_position->save();
 
             Inertia::flash('toast', [
                 'type' => 'success',
-                'message' => 'Faskes profile updated successfully.',
+                'message' => 'Employee position updated successfully.',
             ]);
 
-            return to_route('faskes-profiles.index');
+            return to_route('employee-positions.index');
 
         } catch (\Exception $e) {
-            Log::error('Error updating faskes profile: ' . $e->getMessage());
+            Log::error('Error updating employee position: ' . $e->getMessage());
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Failed to update faskes profile.',
+                'message' => 'Failed to update employee position.',
+            ]);
+
+            return back();
+        }
+    }
+
+    public function destroy($id)
+    {
+        try {
+            $employee_position = EmployeePosition::findOrFail($id);
+            $employee_position->delete();
+
+            Inertia::flash('toast', [
+                'type' => 'success',
+                'message' => 'Employee position deleted successfully.',
+            ]);
+
+            return back();
+
+        } catch (\Exception $e) {
+            Log::error('Error deleting employee position: ' . $e->getMessage());
+
+            Inertia::flash('toast', [
+                'type' => 'error',
+                'message' => 'Failed to delete employee position.',
             ]);
 
             return back();

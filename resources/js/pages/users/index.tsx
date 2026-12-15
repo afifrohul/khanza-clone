@@ -13,7 +13,7 @@ interface UserIndexProps {
 export default function Index({ users, filters }: UserIndexProps) {
     return (
         <>
-            <Head title="Faskes Profile" />
+            <Head title="Employee Position" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="border p-4">
                     <TableEmployeePosition
