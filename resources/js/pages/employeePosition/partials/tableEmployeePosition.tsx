@@ -76,7 +76,7 @@ export default function TableEmployeePosition({
                     />
                     <DeleteButton
                         url={`/employee-positions/${row.original.id}`}
-                        confirmMessage="Apa anda yakin menghapus posisi pegawai ini?"
+                        confirmMessage="Are you sure you want to delete this employee position?"
                     />
                 </div>
             ),
@@ -85,11 +85,11 @@ export default function TableEmployeePosition({
     return (
         <div className="flex flex-col gap-4 border p-4">
             <div className="flex items-center justify-between">
-                <p className="font-medium">Employee Position Data</p>
+                <p className="font-medium">Employee Positions</p>
                 <div className="flex items-center gap-4">
                     <InputGroup className="max-w-xs">
                         <InputGroupInput
-                            placeholder="Cari berdasarkan nama posisi..."
+                            placeholder="Search by position name..."
                             className="w-64"
                             onChange={(e) => {
                                 const value = e.target.value;
@@ -107,7 +107,7 @@ export default function TableEmployeePosition({
                         size="sm"
                         onClick={() => router.get("/employee-positions/create")}
                     >
-                        Create New Employee Position
+                        Create Employee Position
                     </Button>
                 </div>
             </div>

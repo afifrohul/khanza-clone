@@ -10,7 +10,7 @@ interface EmployeePositionEditProps {
 export default function Edit({ employee_position }: EmployeePositionEditProps) {
     return (
         <>
-            <Head title="Employee Position" />
+            <Head title="Edit Employee Position" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="border p-4">
                     <div>

@@ -1,5 +1,5 @@
 import { Head } from "@inertiajs/react";
-import TableEmployeePosition from "./partials/tableUser";
+import TableUser from "./partials/tableUser";
 import type { Pagination, User } from "../../types/data";
 
 interface UserIndexProps {
@@ -13,13 +13,10 @@ interface UserIndexProps {
 export default function Index({ users, filters }: UserIndexProps) {
     return (
         <>
-            <Head title="Employee Position" />
+            <Head title="User" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="border p-4">
-                    <TableEmployeePosition
-                        paginationData={users}
-                        filters={filters}
-                    />
+                    <TableUser paginationData={users} filters={filters} />
                 </div>
             </div>
         </>
@@ -29,8 +26,8 @@ export default function Index({ users, filters }: UserIndexProps) {
 Index.layout = {
     breadcrumbs: [
         {
-            title: "Employee Position",
-            href: "/employee-positions",
+            title: "User",
+            href: "/users",
         },
     ],
 };

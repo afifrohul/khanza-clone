@@ -73,11 +73,11 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
             header: "Actions",
             cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
-                    <EditButton url={`/users/${row.original.id}/edit`} />
+                    {/* <EditButton url={`/users/${row.original.id}/edit`} />
                     <DeleteButton
                         url={`/users/${row.original.id}`}
-                        confirmMessage="Apa anda yakin menghapus pengguna ini?"
-                    />
+                        confirmMessage="Are you sure you want to delete this user?"
+                    /> */}
                 </div>
             ),
         },
@@ -85,11 +85,11 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
     return (
         <div className="flex flex-col gap-4 border p-4">
             <div className="flex items-center justify-between">
-                <p className="font-medium">User Data</p>
+                <p className="font-medium">Users</p>
                 <div className="flex items-center gap-4">
                     <InputGroup className="max-w-xs">
                         <InputGroupInput
-                            placeholder="Cari berdasarkan nama..."
+                            placeholder="Search by name..."
                             className="w-64"
                             onChange={(e) => {
                                 const value = e.target.value;
@@ -103,12 +103,12 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
                             <Search />
                         </InputGroupAddon>
                     </InputGroup>
-                    <Button
+                    {/* <Button
                         size="sm"
-                        onClick={() => router.get("/employee-positions/create")}
+                        onClick={() => router.get("/users/create")}
                     >
                         Create New User
-                    </Button>
+                    </Button> */}
                 </div>
             </div>
             <div className="mx-auto flex w-full flex-col gap-4">

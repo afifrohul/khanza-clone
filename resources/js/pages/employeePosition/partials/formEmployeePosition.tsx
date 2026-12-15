@@ -1,4 +1,4 @@
-import type { EmployeePosition, FaskesProfile } from "../../../types/data";
+import type { EmployeePosition } from "../../../types/data";
 import { Button } from "@/components/ui/button";
 import {
     Field,
@@ -44,7 +44,7 @@ export function FormEmployeePosition({
                             htmlFor="name"
                             className={`${errors.nama_posisi ? "text-destructive" : ""}`}
                         >
-                            Nama Posisi
+                            Position Name
                         </FieldLabel>
                         <Input
                             id="nama_posisi"
@@ -54,7 +54,7 @@ export function FormEmployeePosition({
                             onChange={(e) =>
                                 setData("nama_posisi", e.target.value)
                             }
-                            placeholder="Masukkan nama posisi pegawai"
+                            placeholder="Enter the employee position name"
                             autoComplete="off"
                             className={`${errors.nama_posisi ? "border-destructive" : ""}`}
                             required
