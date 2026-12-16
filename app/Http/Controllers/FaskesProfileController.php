@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\Controller;
 use App\Models\FaskesProfile;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Inertia\Inertia;
 
 class FaskesProfileController extends Controller
 {
@@ -18,11 +17,11 @@ class FaskesProfileController extends Controller
 
             return Inertia::render('faskesProfile/index', compact('faskes_profile'));
         } catch (\Exception $e) {
-            Log::error('Error loading faskes profile: ' . $e->getMessage());
+            Log::error('Error loading faskes profile: '.$e->getMessage());
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Failed to load faskes profile.',
+                'message' => 'Gagal memuat profil faskes.',
             ]);
 
             return back();
@@ -33,13 +32,14 @@ class FaskesProfileController extends Controller
     {
         try {
             $faskes_profile = FaskesProfile::findOrFail($id);
+
             return Inertia::render('faskesProfile/edit', compact('faskes_profile'));
         } catch (\Exception $e) {
-            Log::error('Error loading faskes profile for edit: ' . $e->getMessage());
+            Log::error('Error loading faskes profile for edit: '.$e->getMessage());
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Faskes profile not found.',
+                'message' => 'Profil faskes tidak ditemukan.',
             ]);
 
             return back();
@@ -57,7 +57,7 @@ class FaskesProfileController extends Controller
             'no_telp' => 'required|string',
             'kode_faskes_bpjs' => 'string',
             'kode_faskes_kemenkes' => 'string',
-            'ihs_organization_id' => 'string'
+            'ihs_organization_id' => 'string',
 
         ]);
 
@@ -76,17 +76,17 @@ class FaskesProfileController extends Controller
 
             Inertia::flash('toast', [
                 'type' => 'success',
-                'message' => 'Faskes profile updated successfully.',
+                'message' => 'Profil faskes berhasil diperbarui.',
             ]);
 
             return to_route('faskes-profiles.index');
 
         } catch (\Exception $e) {
-            Log::error('Error updating faskes profile: ' . $e->getMessage());
+            Log::error('Error updating faskes profile: '.$e->getMessage());
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Failed to update faskes profile.',
+                'message' => 'Gagal memperbarui profil faskes.',
             ]);
 
             return back();

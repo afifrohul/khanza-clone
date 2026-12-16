@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Inertia\Inertia;
 
 class UserController extends Controller
 {
@@ -25,7 +24,7 @@ class UserController extends Controller
             if ($search != '') {
                 $raw_users->whereRaw(
                     'LOWER(name) LIKE ?',
-                    ['%' . strtolower($search) . '%']
+                    ['%'.strtolower($search).'%']
                 );
             }
 
@@ -36,13 +35,13 @@ class UserController extends Controller
                 'perPage' => $perPage,
             ];
 
-            return Inertia::render('users/index', compact('users', 'filters'));
+            return Inertia::render('user/index', compact('users', 'filters'));
         } catch (\Exception $e) {
-            Log::error('Error loading users: ' . $e->getMessage());
+            Log::error('Error loading users: '.$e->getMessage());
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Failed to load users.',
+                'message' => 'Gagal memuat data pengguna.',
             ]);
 
             return back();

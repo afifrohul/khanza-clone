@@ -21,7 +21,7 @@ type DeleteButtonProps = React.ComponentProps<typeof Button> & {
 
 export default function DeleteButton({
     url,
-    confirmMessage = 'Are you sure to delete this item?',
+    confirmMessage = 'Apakah Anda yakin ingin menghapus data ini?',
     label,
     ...props
 }: DeleteButtonProps) {
@@ -53,15 +53,15 @@ export default function DeleteButton({
             </DialogTrigger>
             <DialogContent className="sm:max-w-106.25">
                 <DialogHeader>
-                    <DialogTitle>Are you absolutely sure?</DialogTitle>
+                    <DialogTitle>Konfirmasi penghapusan</DialogTitle>
                     <DialogDescription>{confirmMessage}</DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
                     <DialogClose asChild>
-                        <Button variant="outline">Cancel</Button>
+                        <Button variant="outline">Batal</Button>
                     </DialogClose>
                     <Button disabled={isSubmitting} onClick={handleDelete}>
-                        {isSubmitting ? 'Loading...' : 'Continue'}
+                        {isSubmitting ? 'Memproses...' : 'Lanjutkan'}
                     </Button>
                 </DialogFooter>
             </DialogContent>

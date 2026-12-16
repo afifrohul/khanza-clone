@@ -1,7 +1,7 @@
-import { Head } from "@inertiajs/react";
-import type { FaskesProfile } from "../../types/data";
-import { Separator } from "../../components/ui/separator";
-import { FormFaskesProfile } from "./partials/formFaskesProfile";
+import { Head } from '@inertiajs/react';
+import type { FaskesProfile } from '../../types/data';
+import { Separator } from '../../components/ui/separator';
+import { FormFaskesProfile } from './partials/formFaskesProfile';
 
 interface FaskesProfileEditProps {
     faskes_profile: FaskesProfile;
@@ -10,11 +10,11 @@ interface FaskesProfileEditProps {
 export default function Edit({ faskes_profile }: FaskesProfileEditProps) {
     return (
         <>
-            <Head title="Faskes Profile" />
+            <Head title="Ubah Profil Faskes" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="border p-4">
                     <div>
-                        <p className="font-medium">Edit Faskes Profile</p>
+                        <p className="font-medium">Ubah Profil Faskes</p>
                         <Separator className="my-4" />
                         <FormFaskesProfile
                             initialData={faskes_profile}
@@ -31,8 +31,8 @@ export default function Edit({ faskes_profile }: FaskesProfileEditProps) {
 Edit.layout = {
     breadcrumbs: [
         {
-            title: "Faskes Profile",
-            href: "/faskes-profiles/edit",
+            title: 'Ubah Profil Faskes',
+            href: '/faskes-profiles/edit',
         },
     ],
 };

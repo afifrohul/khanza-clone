@@ -1,18 +1,17 @@
-import type { EmployeePosition } from "../../../types/data";
-import { Button } from "@/components/ui/button";
+import type { EmployeePosition } from '../../../types/data';
+import { Button } from '@/components/ui/button';
 import {
     Field,
     FieldDescription,
     FieldGroup,
     FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { router, useForm } from "@inertiajs/react";
-import { Asterisk } from "lucide-react";
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { router, useForm } from '@inertiajs/react';
 
 interface FormEmployeePositionProps {
     initialData?: EmployeePosition;
-    method?: "post" | "put";
+    method?: 'post' | 'put';
     submitUrl: string;
 }
 
@@ -22,13 +21,13 @@ export function FormEmployeePosition({
     method,
 }: FormEmployeePositionProps) {
     const { data, setData, post, put, processing, errors } = useForm({
-        nama_posisi: initialData?.nama_posisi || "",
+        nama_posisi: initialData?.nama_posisi || '',
     });
 
     const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        if (method === "post") {
+        if (method === 'post') {
             post(submitUrl);
         } else {
             put(submitUrl);
@@ -42,9 +41,9 @@ export function FormEmployeePosition({
                     <Field>
                         <FieldLabel
                             htmlFor="name"
-                            className={`${errors.nama_posisi ? "text-destructive" : ""}`}
+                            className={`${errors.nama_posisi ? 'text-destructive' : ''}`}
                         >
-                            Position Name
+                            Nama Jabatan
                         </FieldLabel>
                         <Input
                             id="nama_posisi"
@@ -52,11 +51,11 @@ export function FormEmployeePosition({
                             name="nama_posisi"
                             value={data.nama_posisi}
                             onChange={(e) =>
-                                setData("nama_posisi", e.target.value)
+                                setData('nama_posisi', e.target.value)
                             }
-                            placeholder="Enter the employee position name"
+                            placeholder="Masukkan nama jabatan pegawai"
                             autoComplete="off"
-                            className={`${errors.nama_posisi ? "border-destructive" : ""}`}
+                            className={`${errors.nama_posisi ? 'border-destructive' : ''}`}
                             required
                         />
                         {errors.nama_posisi && (
@@ -72,16 +71,16 @@ export function FormEmployeePosition({
                     type="button"
                     variant="outline"
                     disabled={processing}
-                    onClick={() => router.get("/employee-positions")}
+                    onClick={() => router.get('/employee-positions')}
                 >
-                    Cancel
+                    Batal
                 </Button>
                 <Button type="submit" disabled={processing}>
                     {processing
-                        ? "Saving..."
-                        : method === "post"
-                          ? "Create"
-                          : "Update"}
+                        ? 'Menyimpan...'
+                        : method === 'post'
+                          ? 'Tambah'
+                          : 'Simpan Perubahan'}
                 </Button>
             </div>
         </form>

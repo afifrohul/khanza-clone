@@ -4,23 +4,23 @@ import {
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
-import type { Pagination } from "@/types/data";
+} from '@/components/ui/select';
+import type { Pagination } from '@/types/data';
 import type {
     RowData,
     SortingState,
     TableFeatures,
     TableOptions,
-} from "@tanstack/react-table";
+} from '@tanstack/react-table';
 
-import { functionalUpdate, useTable } from "@tanstack/react-table";
+import { functionalUpdate, useTable } from '@tanstack/react-table';
 import {
     MdKeyboardArrowLeft,
     MdKeyboardArrowRight,
     MdKeyboardDoubleArrowLeft,
     MdKeyboardDoubleArrowRight,
-} from "react-icons/md";
-import { Button } from "./ui/button";
+} from 'react-icons/md';
+import { Button } from './ui/button';
 
 interface DataTableProps<
     TFeature extends TableFeatures,
@@ -49,7 +49,7 @@ export default function DataTable<
 
         onSortingChange: (updater) => {
             const currentSorting: SortingState =
-                options.state && "sorting" in options.state
+                options.state && 'sorting' in options.state
                     ? ((options.state.sorting as SortingState | undefined) ??
                       [])
                     : [];
@@ -76,14 +76,14 @@ export default function DataTable<
                                             <div
                                                 style={{
                                                     cursor:
-                                                        "getCanSort" in
+                                                        'getCanSort' in
                                                             header.column &&
                                                         header.column.getCanSort()
-                                                            ? "pointer"
+                                                            ? 'pointer'
                                                             : undefined,
                                                 }}
                                                 onClick={
-                                                    "getToggleSortingHandler" in
+                                                    'getToggleSortingHandler' in
                                                     header.column
                                                         ? header.column.getToggleSortingHandler()
                                                         : undefined
@@ -93,10 +93,10 @@ export default function DataTable<
                                                     header={header}
                                                 />
                                                 {{
-                                                    asc: " ↑",
-                                                    desc: " ↓",
+                                                    asc: ' ↑',
+                                                    desc: ' ↓',
                                                 }[
-                                                    ("getIsSorted" in
+                                                    ('getIsSorted' in
                                                     header.column
                                                         ? header.column.getIsSorted()
                                                         : undefined) as string
@@ -126,7 +126,7 @@ export default function DataTable<
                                     colSpan={options.columns.length}
                                     className="py-4 text-center text-muted-foreground italic"
                                 >
-                                    No data found.
+                                    Data tidak ditemukan.
                                 </td>
                             </tr>
                         )}
@@ -138,19 +138,19 @@ export default function DataTable<
                     <div className="rounded-md border p-2 text-xs">
                         {pagination.from! && pagination.to! > 0 ? (
                             <span className="font-medium">
-                                {pagination.from} - {pagination.to} {""}
+                                {pagination.from} - {pagination.to} {''}
                             </span>
                         ) : (
                             <span className="font-medium">0 </span>
                         )}
                         <span className="text-muted-foreground">
-                            of {pagination.total} data
-                        </span>{" "}
+                            dari {pagination.total} data
+                        </span>{' '}
                     </div>
 
                     <div className="flex items-center gap-4">
                         <div className="flex items-center gap-2">
-                            <p className="text-xs">Rows per page</p>
+                            <p className="text-xs">Baris per halaman</p>
 
                             <Select
                                 value={String(pagination.per_page)}
@@ -206,7 +206,7 @@ export default function DataTable<
 
                             <div className="rounded-md border px-3 py-2 text-xs">
                                 <span className="font-medium">
-                                    {pagination.current_page} /{" "}
+                                    {pagination.current_page} /{' '}
                                 </span>
                                 <span className="text-muted-foreground">
                                     {pagination.last_page}

@@ -38,7 +38,7 @@ class EmployeePositionController extends Controller
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Failed to load employee positions.',
+                'message' => 'Gagal memuat data jabatan pegawai.',
             ]);
 
             return back();
@@ -55,8 +55,8 @@ class EmployeePositionController extends Controller
         $request->validate([
             'nama_posisi' => 'required|min:3',
         ], [
-            'nama_posisi.required' => 'The position name field is required.',
-            'nama_posisi.min' => 'The position name must be at least 3 characters.',
+            'nama_posisi.required' => 'Nama jabatan wajib diisi.',
+            'nama_posisi.min' => 'Nama jabatan harus terdiri dari minimal 3 karakter.',
         ]);
 
         try {
@@ -65,13 +65,18 @@ class EmployeePositionController extends Controller
             $employee_position->nama_posisi = $request->nama_posisi;
             $employee_position->save();
 
-            return redirect()->route('employee-positions.index')->with('success', 'Employee position created successfully.');
+            Inertia::flash('toast', [
+                'type' => 'success',
+                'message' => 'Jabatan pegawai berhasil ditambahkan.',
+            ]);
+
+            return to_route('employee-positions.index');
         } catch (\Exception $e) {
             Log::error('Error storing employee position: '.$e->getMessage());
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Failed to create employee position.',
+                'message' => 'Gagal menambahkan jabatan pegawai.',
             ]);
 
             return back();
@@ -89,7 +94,7 @@ class EmployeePositionController extends Controller
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Employee position not found.',
+                'message' => 'Jabatan pegawai tidak ditemukan.',
             ]);
 
             return back();
@@ -101,8 +106,8 @@ class EmployeePositionController extends Controller
         $request->validate([
             'nama_posisi' => 'required|string',
         ], [
-            'nama_posisi.required' => 'The position name field is required.',
-            'nama_posisi.string' => 'The position name must be a valid string.',
+            'nama_posisi.required' => 'Nama jabatan wajib diisi.',
+            'nama_posisi.string' => 'Nama jabatan harus berupa teks yang valid.',
         ]);
 
         try {
@@ -112,7 +117,7 @@ class EmployeePositionController extends Controller
 
             Inertia::flash('toast', [
                 'type' => 'success',
-                'message' => 'Employee position updated successfully.',
+                'message' => 'Jabatan pegawai berhasil diperbarui.',
             ]);
 
             return to_route('employee-positions.index');
@@ -122,7 +127,7 @@ class EmployeePositionController extends Controller
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Failed to update employee position.',
+                'message' => 'Gagal memperbarui jabatan pegawai.',
             ]);
 
             return back();
@@ -137,7 +142,7 @@ class EmployeePositionController extends Controller
 
             Inertia::flash('toast', [
                 'type' => 'success',
-                'message' => 'Employee position deleted successfully.',
+                'message' => 'Jabatan pegawai berhasil dihapus.',
             ]);
 
             return back();
@@ -147,7 +152,7 @@ class EmployeePositionController extends Controller
 
             Inertia::flash('toast', [
                 'type' => 'error',
-                'message' => 'Failed to delete employee position.',
+                'message' => 'Gagal menghapus jabatan pegawai.',
             ]);
 
             return back();

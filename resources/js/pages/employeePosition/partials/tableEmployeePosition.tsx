@@ -1,18 +1,18 @@
-import { tableFeatures, type ColumnDef } from "@tanstack/react-table";
-import type { EmployeePosition, Pagination } from "../../../types/data";
-import { useState } from "react";
-import { useDebouncedCallback } from "use-debounce";
-import { router } from "@inertiajs/react";
-import EditButton from "../../../components/button/edit-button";
-import DeleteButton from "../../../components/button/delete-button";
-import DataTable from "../../../components/data-table";
-import { Button } from "../../../components/ui/button";
+import { tableFeatures, type ColumnDef } from '@tanstack/react-table';
+import type { EmployeePosition, Pagination } from '../../../types/data';
+import { useState } from 'react';
+import { useDebouncedCallback } from 'use-debounce';
+import { router } from '@inertiajs/react';
+import EditButton from '../../../components/button/edit-button';
+import DeleteButton from '../../../components/button/delete-button';
+import DataTable from '../../../components/data-table';
+import { Button } from '../../../components/ui/button';
 import {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
-} from "../../../components/ui/input-group";
-import { Search } from "lucide-react";
+} from '../../../components/ui/input-group';
+import { Search } from 'lucide-react';
 
 interface TableEmployeePositionProps {
     paginationData: Pagination<EmployeePosition>;
@@ -34,11 +34,11 @@ export default function TableEmployeePosition({
     const debouncedSearch = useDebouncedCallback((value: string) => {
         applyFilter(perPage, value);
     }, 1000);
-    const [perPage, setPerPage] = useState(String(filters.perPage));
+    const perPage = String(filters.perPage);
 
     const applyFilter = (perPage: string, search: string) => {
         router.get(
-            "/employee-positions",
+            '/employee-positions',
             {
                 page: 1,
                 perPage: Number(perPage),
@@ -54,21 +54,21 @@ export default function TableEmployeePosition({
 
     const columns: ColumnDef<typeof features, EmployeePosition>[] = [
         {
-            id: "number",
-            header: "#",
+            id: 'number',
+            header: '#',
             cell: ({ row }) =>
                 paginationData.from !== null
                     ? paginationData.from + row.index
-                    : "-",
+                    : '-',
         },
         {
-            accessorKey: "nama_posisi",
-            header: "Name",
+            accessorKey: 'nama_posisi',
+            header: 'Nama Jabatan',
             cell: (info) => info.getValue(),
         },
         {
-            id: "actions",
-            header: "Actions",
+            id: 'actions',
+            header: 'Aksi',
             cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
                     <EditButton
@@ -76,7 +76,7 @@ export default function TableEmployeePosition({
                     />
                     <DeleteButton
                         url={`/employee-positions/${row.original.id}`}
-                        confirmMessage="Are you sure you want to delete this employee position?"
+                        confirmMessage="Apakah Anda yakin ingin menghapus jabatan pegawai ini?"
                     />
                 </div>
             ),
@@ -85,11 +85,11 @@ export default function TableEmployeePosition({
     return (
         <div className="flex flex-col gap-4 border p-4">
             <div className="flex items-center justify-between">
-                <p className="font-medium">Employee Positions</p>
+                <p className="font-medium">Daftar Jabatan Pegawai</p>
                 <div className="flex items-center gap-4">
                     <InputGroup className="max-w-xs">
                         <InputGroupInput
-                            placeholder="Search by position name..."
+                            placeholder="Cari berdasarkan nama jabatan..."
                             className="w-64"
                             onChange={(e) => {
                                 const value = e.target.value;
@@ -105,9 +105,9 @@ export default function TableEmployeePosition({
                     </InputGroup>
                     <Button
                         size="sm"
-                        onClick={() => router.get("/employee-positions/create")}
+                        onClick={() => router.get('/employee-positions/create')}
                     >
-                        Create Employee Position
+                        Tambah Jabatan Pegawai
                     </Button>
                 </div>
             </div>

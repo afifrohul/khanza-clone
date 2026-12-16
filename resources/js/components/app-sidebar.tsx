@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/react";
+import { Link } from '@inertiajs/react';
 import {
     CreditCard,
     FileUser,
@@ -11,10 +11,10 @@ import {
     UserSearch,
     WalletCards,
     Workflow,
-} from "lucide-react";
-import AppLogo from "@/components/app-logo";
-import { NavMain } from "@/components/nav-main";
-import { NavUser } from "@/components/nav-user";
+} from 'lucide-react';
+import AppLogo from '@/components/app-logo';
+import { NavMain } from '@/components/nav-main';
+import { NavUser } from '@/components/nav-user';
 import {
     Sidebar,
     SidebarContent,
@@ -23,13 +23,13 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from "@/components/ui/sidebar";
-import { dashboard } from "@/routes";
-import type { NavItem } from "@/types";
+} from '@/components/ui/sidebar';
+import { dashboard } from '@/routes';
+import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
-        title: "Dashboard",
+        title: 'Dasbor',
         href: dashboard(),
         icon: LayoutGrid,
     },
@@ -37,53 +37,53 @@ const mainNavItems: NavItem[] = [
 
 const masterDataNavItems: NavItem[] = [
     {
-        title: "Faskes Profile",
-        href: "/faskes-profiles",
+        title: 'Profil Faskes',
+        href: '/faskes-profiles',
         icon: Hospital,
     },
     {
-        title: "Role & Permission",
-        href: "/role-permissions",
+        title: 'Peran & Hak Akses',
+        href: '/role-permissions',
         icon: UserCog,
     },
     {
-        title: "User",
-        href: "/users",
+        title: 'Pengguna',
+        href: '/users',
         icon: Users,
     },
     {
-        title: "Employee Position",
-        href: "/employee-positions",
+        title: 'Jabatan Pegawai',
+        href: '/employee-positions',
         icon: FileUser,
     },
     {
-        title: "Employee",
-        href: "/employees",
+        title: 'Pegawai',
+        href: '/employees',
         icon: SquareUserRound,
     },
     {
-        title: "Patient Category",
-        href: "/patien-categories",
+        title: 'Kategori Pasien',
+        href: '/patien-categories',
         icon: UserSearch,
     },
     {
-        title: "Poly",
-        href: "/polies",
+        title: 'Poli',
+        href: '/polies',
         icon: Workflow,
     },
     {
-        title: "Payer",
-        href: "/payers",
+        title: 'Penjamin',
+        href: '/payers',
         icon: CreditCard,
     },
     {
-        title: "Payment Method",
-        href: "/payment-method",
+        title: 'Metode Pembayaran',
+        href: '/payment-method',
         icon: WalletCards,
     },
     {
-        title: "Medicine",
-        href: "/medicines",
+        title: 'Obat',
+        href: '/medicines',
         icon: Pill,
     },
 ];
@@ -105,7 +105,7 @@ export function AppSidebar() {
 
             <SidebarContent>
                 <NavMain items={mainNavItems} header="Platform" />
-                <NavMain items={masterDataNavItems} header="Master Data" />
+                <NavMain items={masterDataNavItems} header="Data Master" />
             </SidebarContent>
 
             <SidebarFooter>

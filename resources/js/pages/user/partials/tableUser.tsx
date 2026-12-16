@@ -1,18 +1,15 @@
-import { tableFeatures, type ColumnDef } from "@tanstack/react-table";
-import type { Pagination, User } from "../../../types/data";
-import { useState } from "react";
-import { useDebouncedCallback } from "use-debounce";
-import { router } from "@inertiajs/react";
-import EditButton from "../../../components/button/edit-button";
-import DeleteButton from "../../../components/button/delete-button";
-import DataTable from "../../../components/data-table";
-import { Button } from "../../../components/ui/button";
+import { tableFeatures, type ColumnDef } from '@tanstack/react-table';
+import type { Pagination, User } from '../../../types/data';
+import { useState } from 'react';
+import { useDebouncedCallback } from 'use-debounce';
+import { router } from '@inertiajs/react';
+import DataTable from '../../../components/data-table';
 import {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
-} from "../../../components/ui/input-group";
-import { Search } from "lucide-react";
+} from '../../../components/ui/input-group';
+import { Search } from 'lucide-react';
 
 interface TableUserProps {
     paginationData: Pagination<User>;
@@ -31,11 +28,11 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
     const debouncedSearch = useDebouncedCallback((value: string) => {
         applyFilter(perPage, value);
     }, 1000);
-    const [perPage, setPerPage] = useState(String(filters.perPage));
+    const perPage = String(filters.perPage);
 
     const applyFilter = (perPage: string, search: string) => {
         router.get(
-            "/users",
+            '/users',
             {
                 page: 1,
                 perPage: Number(perPage),
@@ -51,32 +48,32 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
 
     const columns: ColumnDef<typeof features, User>[] = [
         {
-            id: "number",
-            header: "#",
+            id: 'number',
+            header: '#',
             cell: ({ row }) =>
                 paginationData.from !== null
                     ? paginationData.from + row.index
-                    : "-",
+                    : '-',
         },
         {
-            accessorKey: "name",
-            header: "Nama",
+            accessorKey: 'name',
+            header: 'Nama',
             cell: (info) => info.getValue(),
         },
         {
-            accessorKey: "email",
-            header: "Email",
+            accessorKey: 'email',
+            header: 'Email',
             cell: (info) => info.getValue(),
         },
         {
-            id: "actions",
-            header: "Actions",
-            cell: ({ row }) => (
+            id: 'actions',
+            header: 'Aksi',
+            cell: () => (
                 <div className="flex justify-start gap-2">
                     {/* <EditButton url={`/users/${row.original.id}/edit`} />
                     <DeleteButton
                         url={`/users/${row.original.id}`}
-                        confirmMessage="Are you sure you want to delete this user?"
+                        confirmMessage="Apakah Anda yakin ingin menghapus pengguna ini?"
                     /> */}
                 </div>
             ),
@@ -85,11 +82,11 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
     return (
         <div className="flex flex-col gap-4 border p-4">
             <div className="flex items-center justify-between">
-                <p className="font-medium">Users</p>
+                <p className="font-medium">Daftar Pengguna</p>
                 <div className="flex items-center gap-4">
                     <InputGroup className="max-w-xs">
                         <InputGroupInput
-                            placeholder="Search by name..."
+                            placeholder="Cari berdasarkan nama..."
                             className="w-64"
                             onChange={(e) => {
                                 const value = e.target.value;
@@ -107,7 +104,7 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
                         size="sm"
                         onClick={() => router.get("/users/create")}
                     >
-                        Create New User
+                        Tambah Pengguna
                     </Button> */}
                 </div>
             </div>

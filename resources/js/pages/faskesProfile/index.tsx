@@ -1,6 +1,6 @@
-import { Head } from "@inertiajs/react";
-import type { FaskesProfile } from "../../types/data";
-import EditButton from "../../components/button/edit-button";
+import { Head } from '@inertiajs/react';
+import type { FaskesProfile } from '../../types/data';
+import EditButton from '../../components/button/edit-button';
 
 interface FaskesProfileIndexProps {
     faskes_profile: FaskesProfile;
@@ -9,21 +9,21 @@ interface FaskesProfileIndexProps {
 export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
     return (
         <>
-            <Head title="Faskes Profile" />
+            <Head title="Profil Faskes" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="border p-4">
                     <div className="flex justify-between">
                         <div>
                             <img
                                 src={`/assets/${faskes_profile.logo}`}
-                                alt="image"
+                                alt="Logo fasilitas kesehatan"
                                 className="h-20 border p-2"
                             />
-                            <div className="text-sm mt-4">
+                            <div className="mt-4 text-sm">
                                 <table>
                                     <tbody>
                                         <tr>
-                                            <td className="text-muted-foreground w-64">
+                                            <td className="w-64 text-muted-foreground">
                                                 Nama Faskes:
                                             </td>
                                             <td className="font-medium">
@@ -31,7 +31,7 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td className="text-muted-foreground w-64">
+                                            <td className="w-64 text-muted-foreground">
                                                 Alamat:
                                             </td>
                                             <td className="font-medium">
@@ -39,7 +39,7 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td className="text-muted-foreground w-64">
+                                            <td className="w-64 text-muted-foreground">
                                                 Kota:
                                             </td>
                                             <td className="font-medium">
@@ -47,7 +47,7 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td className="text-muted-foreground w-64">
+                                            <td className="w-64 text-muted-foreground">
                                                 Provinsi:
                                             </td>
                                             <td className="font-medium">
@@ -55,7 +55,7 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td className="text-muted-foreground w-64">
+                                            <td className="w-64 text-muted-foreground">
                                                 No Telpon:
                                             </td>
                                             <td className="font-medium">
@@ -63,7 +63,7 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td className="text-muted-foreground w-64">
+                                            <td className="w-64 text-muted-foreground">
                                                 Email:
                                             </td>
                                             <td className="font-medium">
@@ -71,7 +71,7 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td className="text-muted-foreground w-64">
+                                            <td className="w-64 text-muted-foreground">
                                                 Kode Faskes BPJS:
                                             </td>
                                             <td className="font-medium">
@@ -81,7 +81,7 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td className="text-muted-foreground w-64">
+                                            <td className="w-64 text-muted-foreground">
                                                 Kode Faskes Kemenkes:
                                             </td>
                                             <td className="font-medium">
@@ -91,8 +91,8 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td className="text-muted-foreground w-64">
-                                                IHS Organization ID:
+                                            <td className="w-64 text-muted-foreground">
+                                                ID Organisasi IHS:
                                             </td>
                                             <td className="font-medium">
                                                 {
@@ -117,8 +117,8 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
 Index.layout = {
     breadcrumbs: [
         {
-            title: "Faskes Profile",
-            href: "/faskes-profiles",
+            title: 'Profil Faskes',
+            href: '/faskes-profiles',
         },
     ],
 };
