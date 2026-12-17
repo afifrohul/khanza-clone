@@ -9,6 +9,10 @@ use App\Http\Controllers\UserController;
 Route::inertia('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
+
+    Route::post('/locale', [LocaleController::class, 'update'])
+        ->name('locale.update');
+
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 
     Route::get('/faskes-profiles', [FaskesProfileController::class, 'index'])->name('faskes-profiles.index');

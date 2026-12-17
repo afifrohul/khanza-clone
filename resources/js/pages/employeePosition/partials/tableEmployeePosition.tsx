@@ -1,18 +1,19 @@
-import { tableFeatures, type ColumnDef } from '@tanstack/react-table';
-import type { EmployeePosition, Pagination } from '../../../types/data';
-import { useState } from 'react';
-import { useDebouncedCallback } from 'use-debounce';
-import { router } from '@inertiajs/react';
-import EditButton from '../../../components/button/edit-button';
-import DeleteButton from '../../../components/button/delete-button';
-import DataTable from '../../../components/data-table';
-import { Button } from '../../../components/ui/button';
+import { tableFeatures, type ColumnDef } from "@tanstack/react-table";
+import type { EmployeePosition, Pagination } from "../../../types/data";
+import { useState } from "react";
+import { useDebouncedCallback } from "use-debounce";
+import { router } from "@inertiajs/react";
+import EditButton from "../../../components/button/edit-button";
+import DeleteButton from "../../../components/button/delete-button";
+import DataTable from "../../../components/data-table";
+import { Button } from "../../../components/ui/button";
 import {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
-} from '../../../components/ui/input-group';
-import { Search } from 'lucide-react';
+} from "../../../components/ui/input-group";
+import { Hash, Search, SquareMousePointer, UserCircle } from "lucide-react";
+import { Separator } from "../../../components/ui/separator";
 
 interface TableEmployeePositionProps {
     paginationData: Pagination<EmployeePosition>;
@@ -38,7 +39,7 @@ export default function TableEmployeePosition({
 
     const applyFilter = (perPage: string, search: string) => {
         router.get(
-            '/employee-positions',
+            "/employee-positions",
             {
                 page: 1,
                 perPage: Number(perPage),
@@ -54,21 +55,36 @@ export default function TableEmployeePosition({
 
     const columns: ColumnDef<typeof features, EmployeePosition>[] = [
         {
-            id: 'number',
-            header: '#',
+            id: "number",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Hash className="w-4 h-4" />
+                    <p>No.</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 paginationData.from !== null
                     ? paginationData.from + row.index
-                    : '-',
+                    : "-",
         },
         {
-            accessorKey: 'nama_posisi',
-            header: 'Nama Jabatan',
+            accessorKey: "nama_posisi",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <UserCircle className="w-4 h-4" />
+                    <p>Nama Jabatan</p>
+                </div>
+            ),
             cell: (info) => info.getValue(),
         },
         {
-            id: 'actions',
-            header: 'Aksi',
+            id: "actions",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <SquareMousePointer className="w-4 h-4" />
+                    <p>Aksi</p>
+                </div>
+            ),
             cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
                     <EditButton
@@ -84,9 +100,10 @@ export default function TableEmployeePosition({
     ];
     return (
         <div className="flex flex-col gap-4 border p-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-4">
                 <p className="font-medium">Daftar Jabatan Pegawai</p>
-                <div className="flex items-center gap-4">
+                <Separator />
+                <div className="flex items-center gap-4 justify-between w-full">
                     <InputGroup className="max-w-xs">
                         <InputGroupInput
                             placeholder="Cari berdasarkan nama jabatan..."
@@ -105,7 +122,7 @@ export default function TableEmployeePosition({
                     </InputGroup>
                     <Button
                         size="sm"
-                        onClick={() => router.get('/employee-positions/create')}
+                        onClick={() => router.get("/employee-positions/create")}
                     >
                         Tambah Jabatan Pegawai
                     </Button>

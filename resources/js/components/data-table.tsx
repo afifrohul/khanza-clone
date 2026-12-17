@@ -70,7 +70,7 @@ export default function DataTable<
                                 {headerGroup.headers.map((header) => (
                                     <th
                                         key={header.id}
-                                        className="px-4 py-2 text-left select-none"
+                                        className="px-4 py-2 text-left select-none font-medium text-muted-foreground/80"
                                     >
                                         {header.isPlaceholder ? null : (
                                             <div

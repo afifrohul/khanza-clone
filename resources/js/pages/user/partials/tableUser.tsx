@@ -1,15 +1,23 @@
-import { tableFeatures, type ColumnDef } from '@tanstack/react-table';
-import type { Pagination, User } from '../../../types/data';
-import { useState } from 'react';
-import { useDebouncedCallback } from 'use-debounce';
-import { router } from '@inertiajs/react';
-import DataTable from '../../../components/data-table';
+import { tableFeatures, type ColumnDef } from "@tanstack/react-table";
+import type { Pagination, User } from "../../../types/data";
+import { useState } from "react";
+import { useDebouncedCallback } from "use-debounce";
+import { router } from "@inertiajs/react";
+import DataTable from "../../../components/data-table";
 import {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
-} from '../../../components/ui/input-group';
-import { Search } from 'lucide-react';
+} from "../../../components/ui/input-group";
+import {
+    AtSign,
+    CaseSensitive,
+    Hash,
+    Search,
+    SquareMousePointer,
+} from "lucide-react";
+import { Button } from "../../../components/ui/button";
+import { Separator } from "../../../components/ui/separator";
 
 interface TableUserProps {
     paginationData: Pagination<User>;
@@ -32,7 +40,7 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
 
     const applyFilter = (perPage: string, search: string) => {
         router.get(
-            '/users',
+            "/users",
             {
                 page: 1,
                 perPage: Number(perPage),
@@ -48,26 +56,46 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
 
     const columns: ColumnDef<typeof features, User>[] = [
         {
-            id: 'number',
-            header: '#',
+            id: "number",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Hash className="w-4 h-4" />
+                    <p>No.</p>
+                </div>
+            ),
             cell: ({ row }) =>
                 paginationData.from !== null
                     ? paginationData.from + row.index
-                    : '-',
+                    : "-",
         },
         {
-            accessorKey: 'name',
-            header: 'Nama',
+            accessorKey: "name",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <CaseSensitive className="w-4 h-4" />
+                    <p>Nama</p>
+                </div>
+            ),
             cell: (info) => info.getValue(),
         },
         {
-            accessorKey: 'email',
-            header: 'Email',
+            accessorKey: "email",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <AtSign className="w-4 h-4" />
+                    <p>Email</p>
+                </div>
+            ),
             cell: (info) => info.getValue(),
         },
         {
-            id: 'actions',
-            header: 'Aksi',
+            id: "actions",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <SquareMousePointer className="w-4 h-4" />
+                    <p>Aksi</p>
+                </div>
+            ),
             cell: () => (
                 <div className="flex justify-start gap-2">
                     {/* <EditButton url={`/users/${row.original.id}/edit`} />
@@ -81,9 +109,10 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
     ];
     return (
         <div className="flex flex-col gap-4 border p-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-4">
                 <p className="font-medium">Daftar Pengguna</p>
-                <div className="flex items-center gap-4">
+                <Separator />
+                <div className="flex items-center gap-4 justify-between w-full">
                     <InputGroup className="max-w-xs">
                         <InputGroupInput
                             placeholder="Cari berdasarkan nama..."
@@ -100,12 +129,12 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
                             <Search />
                         </InputGroupAddon>
                     </InputGroup>
-                    {/* <Button
+                    <Button
                         size="sm"
                         onClick={() => router.get("/users/create")}
                     >
                         Tambah Pengguna
-                    </Button> */}
+                    </Button>
                 </div>
             </div>
             <div className="mx-auto flex w-full flex-col gap-4">
