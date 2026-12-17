@@ -1,0 +1,55 @@
+import { Appearance, useAppearance } from "@/hooks/use-appearance";
+import { cn } from "@/lib/utils";
+import { router, usePage } from "@inertiajs/react";
+import { LucideIcon, Monitor, Moon, Sun } from "lucide-react";
+import { HTMLAttributes } from "react";
+
+export default function LanguangeToggleTab({
+    className = "",
+    ...props
+}: HTMLAttributes<HTMLDivElement>) {
+    const { locale } = usePage<{ locale: string }>().props;
+
+    const tabs: { value: string; label: string }[] = [
+        { value: "id", label: "ID" },
+        { value: "en", label: "EN" },
+    ];
+
+    const changeLanguage = (language: string) => {
+        router.post(
+            "/locale",
+            {
+                locale: language,
+            },
+            {
+                preserveScroll: true,
+                preserveState: true,
+            },
+        );
+    };
+
+    return (
+        <div
+            className={cn(
+                "inline-flex justify-between rounded-lg bg-neutral-100 p-1 dark:bg-neutral-800",
+                className,
+            )}
+            {...props}
+        >
+            {tabs.map(({ value, label }) => (
+                <button
+                    key={value}
+                    onClick={() => changeLanguage(value)}
+                    className={cn(
+                        "flex w-full items-center justify-center rounded-md px-3.5 py-1.5 transition-colors text-xs",
+                        locale === value
+                            ? "bg-white shadow-xs dark:bg-neutral-700 dark:text-neutral-100"
+                            : "text-neutral-500 hover:bg-neutral-200/60 hover:text-black dark:text-neutral-400 dark:hover:bg-neutral-700/60",
+                    )}
+                >
+                    {label}
+                </button>
+            ))}
+        </div>
+    );
+}

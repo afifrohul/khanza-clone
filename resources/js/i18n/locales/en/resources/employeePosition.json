@@ -1,0 +1,33 @@
+{
+    "name": "Employee Position",
+
+    "pages": {
+        "index": {
+            "title": "Employee Positions",
+            "description": "Manage employee position data.",
+            "searchPlaceholder": "Search by employee position..."
+        },
+        "create": {
+            "title": "Create Employee Position",
+            "description": "Add a new employee position."
+        },
+        "edit": {
+            "title": "Edit Employee Position",
+            "description": "Update employee position data."
+        }
+    },
+
+    "columns": {
+        "nama_posisi": "Position Name",
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "nama_posisi": {
+            "label": "Position Name",
+            "placeholder": "Enter position name"
+        }
+    }
+}

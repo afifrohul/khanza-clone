@@ -1,17 +1,18 @@
-import type { EmployeePosition } from '../../../types/data';
-import { Button } from '@/components/ui/button';
+import type { EmployeePosition } from "../../../types/data";
+import { Button } from "@/components/ui/button";
 import {
     Field,
     FieldDescription,
     FieldGroup,
     FieldLabel,
-} from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
-import { router, useForm } from '@inertiajs/react';
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { router, useForm } from "@inertiajs/react";
+import { useTranslation } from "react-i18next";
 
 interface FormEmployeePositionProps {
     initialData?: EmployeePosition;
-    method?: 'post' | 'put';
+    method?: "post" | "put";
     submitUrl: string;
 }
 
@@ -20,14 +21,16 @@ export function FormEmployeePosition({
     submitUrl,
     method,
 }: FormEmployeePositionProps) {
+    const { t } = useTranslation(["resources/employeePosition", "common"]);
+
     const { data, setData, post, put, processing, errors } = useForm({
-        nama_posisi: initialData?.nama_posisi || '',
+        nama_posisi: initialData?.nama_posisi || "",
     });
 
     const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        if (method === 'post') {
+        if (method === "post") {
             post(submitUrl);
         } else {
             put(submitUrl);
@@ -41,9 +44,9 @@ export function FormEmployeePosition({
                     <Field>
                         <FieldLabel
                             htmlFor="name"
-                            className={`${errors.nama_posisi ? 'text-destructive' : ''}`}
+                            className={`${errors.nama_posisi ? "text-destructive" : ""}`}
                         >
-                            Nama Jabatan
+                            {t("form.nama_posisi.label")}
                         </FieldLabel>
                         <Input
                             id="nama_posisi"
@@ -51,11 +54,11 @@ export function FormEmployeePosition({
                             name="nama_posisi"
                             value={data.nama_posisi}
                             onChange={(e) =>
-                                setData('nama_posisi', e.target.value)
+                                setData("nama_posisi", e.target.value)
                             }
-                            placeholder="Masukkan nama jabatan pegawai"
+                            placeholder={t("form.nama_posisi.placeholder")}
                             autoComplete="off"
-                            className={`${errors.nama_posisi ? 'border-destructive' : ''}`}
+                            className={`${errors.nama_posisi ? "border-destructive" : ""}`}
                             required
                         />
                         {errors.nama_posisi && (
@@ -71,16 +74,16 @@ export function FormEmployeePosition({
                     type="button"
                     variant="outline"
                     disabled={processing}
-                    onClick={() => router.get('/employee-positions')}
+                    onClick={() => router.get("/employee-positions")}
                 >
-                    Batal
+                    {t('common:actions.cancel')}
                 </Button>
                 <Button type="submit" disabled={processing}>
                     {processing
-                        ? 'Menyimpan...'
-                        : method === 'post'
-                          ? 'Tambah'
-                          : 'Simpan Perubahan'}
+                        ? t("common:actions.loading")
+                        : method === "post"
+                          ? t("common:actions.create")
+                          : t("common:actions.save")}
                 </Button>
             </div>
         </form>

@@ -1,0 +1,33 @@
+{
+    "name": "Jabatan Pegawai",
+
+    "pages": {
+        "index": {
+            "title": "Jabatan Pegawai",
+            "description": "Kelola data jabatan pegawai.",
+            "searchPlaceholder": "Cari berdasarkan nama jabatan..."
+        },
+        "create": {
+            "title": "Tambah Jabatan Pegawai",
+            "description": "Tambahkan data jabatan pegawai baru."
+        },
+        "edit": {
+            "title": "Ubah Jabatan Pegawai",
+            "description": "Perbarui data jabatan pegawai."
+        }
+    },
+
+    "columns": {
+        "nama_posisi": "Nama Jabatan",
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "nama_posisi": {
+            "label": "Nama Jabatan",
+            "placeholder": "Masukkan nama jabatan"
+        }
+    }
+}

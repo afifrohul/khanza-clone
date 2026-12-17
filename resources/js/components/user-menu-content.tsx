@@ -12,6 +12,7 @@ import { logout } from "@/routes";
 import { edit } from "@/routes/profile";
 import type { User } from "@/types";
 import AppearanceToggleTab from "./appearance-tabs";
+import LanguangeToggleTab from "./languange-tabs";
 
 type Props = {
     user: User;
@@ -35,6 +36,10 @@ export function UserMenuContent({ user }: Props) {
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
                 <AppearanceToggleTab />
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+                <LanguangeToggleTab />
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>

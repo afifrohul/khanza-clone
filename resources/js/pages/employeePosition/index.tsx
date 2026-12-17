@@ -1,6 +1,7 @@
-import { Head } from '@inertiajs/react';
-import type { EmployeePosition, Pagination } from '../../types/data';
-import TableEmployeePosition from './partials/tableEmployeePosition';
+import { Head } from "@inertiajs/react";
+import type { EmployeePosition, Pagination } from "../../types/data";
+import TableEmployeePosition from "./partials/tableEmployeePosition";
+import { useTranslation } from "react-i18next";
 
 interface EmployeePositionIndexProps {
     employee_positions: Pagination<EmployeePosition>;
@@ -14,9 +15,12 @@ export default function Index({
     employee_positions,
     filters,
 }: EmployeePositionIndexProps) {
+    const { t } = useTranslation("resources/employeePosition");
+
     return (
         <>
-            <Head title="Jabatan Pegawai" />
+            <Head title={t("name")} />
+
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="border p-4">
                     <TableEmployeePosition
@@ -32,8 +36,8 @@ export default function Index({
 Index.layout = {
     breadcrumbs: [
         {
-            title: 'Jabatan Pegawai',
-            href: '/employee-positions',
+            title: "resources/employeePosition:pages.index.title",
+            href: "/employee-positions",
         },
     ],
 };

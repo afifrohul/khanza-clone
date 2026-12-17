@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogClose,
@@ -8,20 +8,19 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from '@/components/ui/dialog';
-import { router } from '@inertiajs/react';
-import { Trash } from 'lucide-react';
-import { ReactElement, useState } from 'react';
+} from "@/components/ui/dialog";
+import { router } from "@inertiajs/react";
+import { Trash } from "lucide-react";
+import { ReactElement, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 type DeleteButtonProps = React.ComponentProps<typeof Button> & {
     url: string;
-    confirmMessage?: string;
     label?: string | ReactElement;
 };
 
 export default function DeleteButton({
     url,
-    confirmMessage = 'Apakah Anda yakin ingin menghapus data ini?',
     label,
     ...props
 }: DeleteButtonProps) {
@@ -39,6 +38,8 @@ export default function DeleteButton({
         });
     };
 
+    const { t } = useTranslation("common");
+
     return (
         <Dialog
             open={open}
@@ -53,15 +54,19 @@ export default function DeleteButton({
             </DialogTrigger>
             <DialogContent className="sm:max-w-106.25">
                 <DialogHeader>
-                    <DialogTitle>Konfirmasi penghapusan</DialogTitle>
-                    <DialogDescription>{confirmMessage}</DialogDescription>
+                    <DialogTitle>{t("dialogs.delete.title")}</DialogTitle>
+                    <DialogDescription>
+                        {t("dialogs.delete.description")}
+                    </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
                     <DialogClose asChild>
-                        <Button variant="outline">Batal</Button>
+                        <Button variant="outline">{t("actions.cancel")}</Button>
                     </DialogClose>
                     <Button disabled={isSubmitting} onClick={handleDelete}>
-                        {isSubmitting ? 'Memproses...' : 'Lanjutkan'}
+                        {isSubmitting
+                            ? t("actions.loading")
+                            : t("actions.continue")}
                     </Button>
                 </DialogFooter>
             </DialogContent>

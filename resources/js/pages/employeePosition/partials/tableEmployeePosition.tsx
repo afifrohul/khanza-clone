@@ -14,6 +14,7 @@ import {
 } from "../../../components/ui/input-group";
 import { Hash, Search, SquareMousePointer, UserCircle } from "lucide-react";
 import { Separator } from "../../../components/ui/separator";
+import { useTranslation } from "react-i18next";
 
 interface TableEmployeePositionProps {
     paginationData: Pagination<EmployeePosition>;
@@ -53,6 +54,8 @@ export default function TableEmployeePosition({
         );
     };
 
+    const { t } = useTranslation("resources/employeePosition");
+
     const columns: ColumnDef<typeof features, EmployeePosition>[] = [
         {
             id: "number",
@@ -72,7 +75,7 @@ export default function TableEmployeePosition({
             header: () => (
                 <div className="flex items-center gap-1">
                     <UserCircle className="w-4 h-4" />
-                    <p>Nama Jabatan</p>
+                    <p>{t("columns.nama_posisi")}</p>
                 </div>
             ),
             cell: (info) => info.getValue(),
@@ -82,7 +85,7 @@ export default function TableEmployeePosition({
             header: () => (
                 <div className="flex items-center gap-1">
                     <SquareMousePointer className="w-4 h-4" />
-                    <p>Aksi</p>
+                    <p>{t("columns.action")}</p>
                 </div>
             ),
             cell: ({ row }) => (
@@ -92,7 +95,6 @@ export default function TableEmployeePosition({
                     />
                     <DeleteButton
                         url={`/employee-positions/${row.original.id}`}
-                        confirmMessage="Apakah Anda yakin ingin menghapus jabatan pegawai ini?"
                     />
                 </div>
             ),
@@ -101,12 +103,17 @@ export default function TableEmployeePosition({
     return (
         <div className="flex flex-col gap-4 border p-4">
             <div className="flex flex-col gap-4">
-                <p className="font-medium">Daftar Jabatan Pegawai</p>
+                <div className="space-y-0.5">
+                    <p className="font-medium">{t("pages.index.title")}</p>
+                    <p className="text-xs text-muted-foreground">
+                        {t("pages.index.description")}
+                    </p>
+                </div>
                 <Separator />
                 <div className="flex items-center gap-4 justify-between w-full">
                     <InputGroup className="max-w-xs">
                         <InputGroupInput
-                            placeholder="Cari berdasarkan nama jabatan..."
+                            placeholder={t("pages.index.searchPlaceholder")}
                             className="w-64"
                             onChange={(e) => {
                                 const value = e.target.value;
@@ -124,7 +131,7 @@ export default function TableEmployeePosition({
                         size="sm"
                         onClick={() => router.get("/employee-positions/create")}
                     >
-                        Tambah Jabatan Pegawai
+                        {t("pages.create.title")}
                     </Button>
                 </div>
             </div>

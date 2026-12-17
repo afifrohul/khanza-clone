@@ -26,10 +26,11 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
+import { useTranslation } from 'react-i18next';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dasbor',
+        titleKey: 'dashboard',
         href: dashboard(),
         icon: LayoutGrid,
     },
@@ -37,58 +38,61 @@ const mainNavItems: NavItem[] = [
 
 const masterDataNavItems: NavItem[] = [
     {
-        title: 'Profil Faskes',
+        titleKey: 'faskesProfiles',
         href: '/faskes-profiles',
         icon: Hospital,
     },
     {
-        title: 'Peran & Hak Akses',
+        titleKey: 'rolePermissions',
         href: '/role-permissions',
         icon: UserCog,
     },
     {
-        title: 'Pengguna',
+        titleKey: 'users',
         href: '/users',
         icon: Users,
     },
     {
-        title: 'Jabatan Pegawai',
+        titleKey: 'employeePositions',
         href: '/employee-positions',
         icon: FileUser,
     },
     {
-        title: 'Pegawai',
+        titleKey: 'employees',
         href: '/employees',
         icon: SquareUserRound,
     },
     {
-        title: 'Kategori Pasien',
+        titleKey: 'patientCategories',
         href: '/patien-categories',
         icon: UserSearch,
     },
     {
-        title: 'Poli',
+        titleKey: 'polies',
         href: '/polies',
         icon: Workflow,
     },
     {
-        title: 'Penjamin',
+        titleKey: 'payers',
         href: '/payers',
         icon: CreditCard,
     },
     {
-        title: 'Metode Pembayaran',
+        titleKey: 'paymentMethods',
         href: '/payment-method',
         icon: WalletCards,
     },
     {
-        title: 'Obat',
+        titleKey: 'medicines',
         href: '/medicines',
         icon: Pill,
     },
 ];
 
 export function AppSidebar() {
+
+    const { t } = useTranslation('navigation');
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>

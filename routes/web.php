@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\LocaleController;
+
 use App\Http\Controllers\FaskesProfileController;
 use App\Http\Controllers\EmployeePositionController;
 use App\Http\Controllers\UserController;

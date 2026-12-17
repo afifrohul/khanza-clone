@@ -1,0 +1,22 @@
+{
+    "actions": {
+        "create": "Tambah",
+        "edit": "Ubah",
+        "delete": "Hapus",
+        "save": "Simpan",
+        "cancel": "Batal",
+        "search": "Cari",
+        "continue": "Lanjutkan",
+        "loading": "Memproses..."
+    },
+    "status": {
+        "active": "Aktif",
+        "inactive": "Tidak Aktif"
+    },
+    "dialogs": {
+        "delete": {
+            "title": "Konfirmasi Penghapusan",
+            "description": "Apakah Anda yakin ingin menghapus data ini?"
+        }
+    }
+}

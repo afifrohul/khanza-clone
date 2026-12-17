@@ -1,0 +1,13 @@
+{
+    "dashboard": "Dashboard",
+    "faskesProfiles": "Faskes Profile",
+    "rolePermissions": "Role & Permission",
+    "users": "User",
+    "employeePositions": "Employee Position",
+    "employees": "Employee",
+    "patientCategories": "Patient Category",
+    "polies": "Poly",
+    "payers": "Payer",
+    "paymentMethods": "Payment Method",
+    "medicines": "Medicine"
+}
