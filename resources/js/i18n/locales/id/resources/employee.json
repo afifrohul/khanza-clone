@@ -1,0 +1,106 @@
+{
+    "name": "Pegawai",
+
+    "pages": {
+        "index": {
+            "title": "Pegawai",
+            "description": "Kelola data pegawai.",
+            "searchPlaceholder": "Cari berdasarkan nama..."
+        },
+        "create": {
+            "title": "Tambah Pegawai",
+            "description": "Tambahkan data pegawai baru."
+        },
+        "edit": {
+            "title": "Ubah Pegawai",
+            "description": "Perbarui data pegawai."
+        }
+    },
+
+    "columns": {
+        "nama": "Nama",
+        "jabatan": "Jabatan",
+        "no_telp": "Telp",
+        "alamat": "Alamat",
+        "jenis_kelamin": {
+            "name": "Gender",
+
+            "value": {
+                "L": "Laki-laki",
+                "P": "Perempuan"
+            }
+        },
+        "is_active": {
+            "name": "Status",
+
+            "value": {
+                "1": "Aktif",
+                "0": "Nonaktif"
+            }
+        },
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "user": {
+            "label": "Nama",
+            "placeholder": "Pilih nama pengguna",
+            "note": "Jika tidak menemukan nama pengguna yang sesuai, tambahkan terlebih dahulu di master data pengguna."
+        },
+        "jabatan": {
+            "label": "Jabatan",
+            "placeholder": "Pilih jabatan",
+            "note": "Jika tidak menemukan jabatan yang sesuai, tambahkan terlebih dahulu di master data jabatan."
+        },
+        "gelar_depan": {
+            "label": "Gelar Depan",
+            "placeholder": "Masukkan gelar depan"
+        },
+        "gelar_belakang": {
+            "label": "Gelar Belakang",
+            "placeholder": "Masukkan gelar belakang"
+        },
+        "no_telp": {
+            "label": "Telp",
+            "placeholder": "Masukkan no telp"
+        },
+        "alamat": {
+            "label": "Alamat",
+            "placeholder": "Masukkan alamat"
+        },
+        "jenis_kelamin": {
+            "label": "Gender",
+            "placeholder": "Pilih gender"
+        },
+        "is_active": {
+            "label": "Status",
+            "placeholder": "Pilih status"
+        },
+        "nip": {
+            "label": "NIP",
+            "placeholder": "Masukkan NIP"
+        },
+        "nik": {
+            "label": "NIK",
+            "placeholder": "Masukkan NIK"
+        },
+        "no_str": {
+            "label": "No. STR",
+            "placeholder": "Masukkan No STR"
+        },
+        "no_sip": {
+            "label": "No. SIP",
+            "placeholder": "Masukkan No SIP"
+        },
+        "kode_dpjp_bpjs": {
+            "label": "DPJP BPJS",
+            "placeholder": "Masukkan kode DPJP BPJS"
+        },
+        "ihs_practitioner_id": {
+            "label": "ID IHS Practitioner",
+            "placeholder": "Masukkan ID IHS Practitioner"
+        }
+    }
+}

@@ -24,5 +24,6 @@
             "title": "Deletion Confirmation",
             "description": "Are you sure you want to delete this data?"
         }
-    }
+    },
+    "optional": "optional"
 }

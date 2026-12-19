@@ -1,0 +1,106 @@
+{
+    "name": "Employee",
+
+    "pages": {
+        "index": {
+            "title": "Employee",
+            "description": "Manage employee data.",
+            "searchPlaceholder": "Search by name..."
+        },
+        "create": {
+            "title": "Create Employee",
+            "description": "Add a new employee."
+        },
+        "edit": {
+            "title": "Edit Employee",
+            "description": "Update employee data."
+        }
+    },
+
+    "columns": {
+        "nama": "Name",
+        "jabatan": "Position",
+        "no_telp": "Phone",
+        "alamat": "Address",
+        "jenis_kelamin": {
+            "name": "Gender",
+
+            "value": {
+                "L": "Male",
+                "P": "Female"
+            }
+        },
+        "is_active": {
+            "name": "Status",
+
+            "value": {
+                "1": "Active",
+                "0": "Inactive"
+            }
+        },
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "user": {
+            "label": "Name",
+            "placeholder": "Select user name",
+            "note": "If you can't find the rigth user name, add it to the user master data first."
+        },
+        "jabatan": {
+            "label": "Position",
+            "placeholder": "Select position",
+            "note": "If you cannot find a suitable position, add it first to the position master data."
+        },
+        "gelar_depan": {
+            "label": "Front degree",
+            "placeholder": "Enter front degree"
+        },
+        "gelar_belakang": {
+            "label": "Back degree",
+            "placeholder": "Enter front degree"
+        },
+        "no_telp": {
+            "label": "Phone",
+            "placeholder": "Enter phone number"
+        },
+        "alamat": {
+            "label": "Address",
+            "placeholder": "Enter address"
+        },
+        "jenis_kelamin": {
+            "label": "Gender",
+            "placeholder": "Select gender"
+        },
+        "is_active": {
+            "label": "Status",
+            "placeholder": "Select status"
+        },
+        "nip": {
+            "label": "NIP",
+            "placeholder": "Enter NIP"
+        },
+        "nik": {
+            "label": "NIK",
+            "placeholder": "Enter NIK"
+        },
+        "no_str": {
+            "label": "No. STR",
+            "placeholder": "Enter No STR"
+        },
+        "no_sip": {
+            "label": "No. SIP",
+            "placeholder": "Enter No SIP"
+        },
+        "kode_dpjp_bpjs": {
+            "label": "DPJP BPJS",
+            "placeholder": "Enter DPJP BPJS code"
+        },
+        "ihs_practitioner_id": {
+            "label": "ID IHS Practitioner",
+            "placeholder": "Enter ID IHS Practitioner"
+        }
+    }
+}

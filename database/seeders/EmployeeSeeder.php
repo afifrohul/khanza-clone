@@ -71,7 +71,7 @@ class EmployeeSeeder extends Seeder
                 'jenis_kelamin' => fake()->randomElement(['L', 'P']),
                 'no_telp' => fake()->phoneNumber(),
                 'alamat' => fake()->address(),
-                'is_active' => true
+                'is_active' => false
             ],
         ];
 

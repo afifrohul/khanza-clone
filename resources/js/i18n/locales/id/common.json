@@ -24,5 +24,6 @@
             "title": "Konfirmasi Penghapusan",
             "description": "Apakah Anda yakin ingin menghapus data ini?"
         }
-    }
+    },
+    "optional": "opsional"
 }

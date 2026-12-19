@@ -20,6 +20,8 @@ export type User = {
     name: string;
     email: string;
 
+    employee?: Employee;
+
     created_at?: string;
     updated_at?: string;
 };
@@ -27,6 +29,42 @@ export type User = {
 export type EmployeePosition = {
     id: number;
     nama_posisi: string;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type EmployeeMedicalPersonnel = {
+    id: number;
+    employee_id: string;
+    nip: string;
+    nik: string;
+    no_str: string;
+    no_sip: string;
+    kode_dpjp_bpjs: string;
+    ihs_practitioner_id: string;
+
+    employee: Employee;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type Employee = {
+    id: number;
+
+    user_id: number;
+    employee_position_id: number;
+    gelar_depan: string;
+    gelar_belakang: string;
+    no_telp: string;
+    alamat: string;
+    jenis_kelamin: string;
+    is_active: boolean | number;
+
+    user: User;
+    employee_position: EmployeePosition;
+    employee_medical_personnel: EmployeeMedicalPersonnel;
 
     created_at?: string;
     updated_at?: string;

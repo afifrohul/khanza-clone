@@ -6,6 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Employee extends Model
 {
+
+    protected $casts = [
+        'is_active' => 'string',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class);

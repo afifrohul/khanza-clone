@@ -6,6 +6,7 @@ use App\Http\Controllers\LocaleController;
 
 use App\Http\Controllers\FaskesProfileController;
 use App\Http\Controllers\EmployeePositionController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\UserController;
 
 Route::redirect('/', '/login')->name('home');
@@ -34,6 +35,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/employee-positions/{id}/edit', [EmployeePositionController::class, 'edit'])->name('employee-positions.edit');
     Route::put('/employee-positions/{id}', [EmployeePositionController::class, 'update'])->name('employee-positions.update');
     Route::delete('/employee-positions/{id}', [EmployeePositionController::class, 'destroy'])->name('employee-positions.destroy');
+    
+    Route::get('/employees', [EmployeeController::class, 'index'])->name('employees.index');
+    Route::get('/employees/create', [EmployeeController::class, 'create'])->name('employees.create');
+    Route::post('/employees', [EmployeeController::class, 'store'])->name('employees.store');
+    Route::get('/employees/{id}/edit', [EmployeeController::class, 'edit'])->name('employees.edit');
+    Route::put('/employees/{id}', [EmployeeController::class, 'update'])->name('employees.update');
+    Route::delete('/employees/{id}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
+
 });
 
 require __DIR__.'/settings.php';
