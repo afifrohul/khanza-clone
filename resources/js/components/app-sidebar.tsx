@@ -108,8 +108,8 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} header="Platform" />
-                <NavMain items={masterDataNavItems} header="Data Master" />
+                <NavMain items={mainNavItems} header={t('header.platform')} />
+                <NavMain items={masterDataNavItems} header={t('header.master')} />
             </SidebarContent>
 
             <SidebarFooter>

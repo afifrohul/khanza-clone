@@ -1,4 +1,9 @@
 {
+    "header": {
+        "platform": "Platform",
+        "master": "Master Data"
+    },
+
     "dashboard": "Dashboard",
     "faskesProfiles": "Faskes Profile",
     "rolePermissions": "Role & Permission",

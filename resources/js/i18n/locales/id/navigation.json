@@ -1,4 +1,9 @@
 {
+    "header": {
+        "platform": "Platform",
+        "master": "Data Master"
+    },
+
     "dashboard": "Dasbor",
     "faskesProfiles": "Profil Faskes",
     "rolePermissions": "Peran & Hak Akses",
