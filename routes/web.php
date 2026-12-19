@@ -8,7 +8,7 @@ use App\Http\Controllers\FaskesProfileController;
 use App\Http\Controllers\EmployeePositionController;
 use App\Http\Controllers\UserController;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::redirect('/', '/login')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
