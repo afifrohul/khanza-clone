@@ -28,7 +28,7 @@ export default function AuthSplitLayout({
                 <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-87.5">
                     <Link
                         href={home()}
-                        className="relative z-20 flex items-center justify-center lg:hidden"
+                        className="relative z-20 flex items-center justify-center"
                     >
                         <AppLogoIcon className="h-10 fill-current text-black sm:h-12" />
                     </Link>
