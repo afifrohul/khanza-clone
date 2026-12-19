@@ -1,0 +1,17 @@
+{
+    "name": "Selamat Datang",
+    "content": {
+        "headline": "Mari mulai",
+        "description1": "Laravel memiliki ekosistem yang sangat luas.",
+        "description2": "Anda dapat memulai dengan langkah berikut.",
+        "step1": {
+            "1": "Baca",
+            "2": "Dokumentasi"
+        },
+        "step2": {
+            "1": "Tonton video tutorial di",
+            "2": "Laracasts"
+        },
+        "button": "Terapkan sekarang"
+    }
+}

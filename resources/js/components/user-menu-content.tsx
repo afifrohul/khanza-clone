@@ -13,6 +13,7 @@ import { edit } from "@/routes/profile";
 import type { User } from "@/types";
 import AppearanceToggleTab from "./appearance-tabs";
 import LanguangeToggleTab from "./languange-tabs";
+import { useTranslation } from "react-i18next";
 
 type Props = {
     user: User;
@@ -25,6 +26,8 @@ export function UserMenuContent({ user }: Props) {
         cleanup();
         router.flushAll();
     };
+
+    const { t } = useTranslation("common");
 
     return (
         <>
@@ -51,7 +54,7 @@ export function UserMenuContent({ user }: Props) {
                         onClick={cleanup}
                     >
                         <Settings className="mr-2" />
-                        Pengaturan
+                        {t("menu.setting")}
                     </Link>
                 </DropdownMenuItem>
             </DropdownMenuGroup>
@@ -65,7 +68,7 @@ export function UserMenuContent({ user }: Props) {
                     data-test="logout-button"
                 >
                     <LogOut className="mr-2" />
-                    Keluar
+                    {t("menu.logout")}
                 </Link>
             </DropdownMenuItem>
         </>

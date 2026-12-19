@@ -1,0 +1,17 @@
+{
+    "name": "Welcome",
+    "content": {
+        "headline": "Let's get started",
+        "description1": "Laravel has an incredibly rich ecosystem.",
+        "description2": "We suggest starting with the following.",
+        "step1": {
+            "1": "Read the",
+            "2": "Documentation"
+        },
+        "step2": {
+            "1": "Watch video tutorials at",
+            "2": "Laracasts"
+        },
+        "button": "Deploy now"
+    }
+}

@@ -1,4 +1,10 @@
 {
+    "menu": {
+        "setting": "Pengaturan",
+        "login": "Masuk",
+        "register": "Daftar",
+        "logout": "Keluar"
+    },
     "actions": {
         "create": "Tambah",
         "edit": "Ubah",

@@ -1,4 +1,10 @@
 {
+    "menu": {
+        "setting": "Settings",
+        "login": "Log in",
+        "register": "Register",
+        "logout": "Log out"
+    },
     "actions": {
         "create": "Create",
         "edit": "Edit",
