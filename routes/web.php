@@ -8,6 +8,11 @@ use App\Http\Controllers\FaskesProfileController;
 use App\Http\Controllers\EmployeePositionController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\PaymentMethodController;
+use App\Http\Controllers\PayerController;
+use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\PolyController;
+use App\Http\Controllers\PatientCategoryController;
 
 Route::redirect('/', '/login')->name('home');
 
@@ -42,6 +47,41 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/employees/{id}/edit', [EmployeeController::class, 'edit'])->name('employees.edit');
     Route::put('/employees/{id}', [EmployeeController::class, 'update'])->name('employees.update');
     Route::delete('/employees/{id}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
+
+    Route::get('/patient-categories', [PatientCategoryController::class, 'index'])->name('patient-categories.index');
+    Route::get('/patient-categories/create', [PatientCategoryController::class, 'create'])->name('patient-categories.create');
+    Route::post('/patient-categories', [PatientCategoryController::class, 'store'])->name('patient-categories.store');
+    Route::get('/patient-categories/{id}/edit', [PatientCategoryController::class, 'edit'])->name('patient-categories.edit');
+    Route::put('/patient-categories/{id}', [PatientCategoryController::class, 'update'])->name('patient-categories.update');
+    Route::delete('/patient-categories/{id}', [PatientCategoryController::class, 'destroy'])->name('patient-categories.destroy');
+
+    Route::get('/polies', [PolyController::class, 'index'])->name('polies.index');
+    Route::get('/polies/create', [PolyController::class, 'create'])->name('polies.create');
+    Route::post('/polies', [PolyController::class, 'store'])->name('polies.store');
+    Route::get('/polies/{id}/edit', [PolyController::class, 'edit'])->name('polies.edit');
+    Route::put('/polies/{id}', [PolyController::class, 'update'])->name('polies.update');
+    Route::delete('/polies/{id}', [PolyController::class, 'destroy'])->name('polies.destroy');
+
+    Route::get('/payers', [PayerController::class, 'index'])->name('payers.index');
+    Route::get('/payers/create', [PayerController::class, 'create'])->name('payers.create');
+    Route::post('/payers', [PayerController::class, 'store'])->name('payers.store');
+    Route::get('/payers/{id}/edit', [PayerController::class, 'edit'])->name('payers.edit');
+    Route::put('/payers/{id}', [PayerController::class, 'update'])->name('payers.update');
+    Route::delete('/payers/{id}', [PayerController::class, 'destroy'])->name('payers.destroy');
+
+    Route::get('/payment-methods', [PaymentMethodController::class, 'index'])->name('payment-methods.index');
+    Route::get('/payment-methods/create', [PaymentMethodController::class, 'create'])->name('payment-methods.create');
+    Route::post('/payment-methods', [PaymentMethodController::class, 'store'])->name('payment-methods.store');
+    Route::get('/payment-methods/{id}/edit', [PaymentMethodController::class, 'edit'])->name('payment-methods.edit');
+    Route::put('/payment-methods/{id}', [PaymentMethodController::class, 'update'])->name('payment-methods.update');
+    Route::delete('/payment-methods/{id}', [PaymentMethodController::class, 'destroy'])->name('payment-methods.destroy');
+
+    Route::get('/medicines', [MedicineController::class, 'index'])->name('medicines.index');
+    Route::get('/medicines/create', [MedicineController::class, 'create'])->name('medicines.create');
+    Route::post('/medicines', [MedicineController::class, 'store'])->name('medicines.store');
+    Route::get('/medicines/{id}/edit', [MedicineController::class, 'edit'])->name('medicines.edit');
+    Route::put('/medicines/{id}', [MedicineController::class, 'update'])->name('medicines.update');
+    Route::delete('/medicines/{id}', [MedicineController::class, 'destroy'])->name('medicines.destroy');
 
 });
 

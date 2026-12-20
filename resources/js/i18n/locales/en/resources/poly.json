@@ -1,0 +1,51 @@
+{
+    "name": "Poly",
+
+    "pages": {
+        "index": {
+            "title": "Polies",
+            "description": "Manage poly data.",
+            "searchPlaceholder": "Search by unit name..."
+        },
+        "create": {
+            "title": "Create Poly",
+            "description": "Add a new poly."
+        },
+        "edit": {
+            "title": "Edit Poly",
+            "description": "Update poly data."
+        }
+    },
+
+    "columns": {
+        "kode_unit": "Unit Code",
+        "nama_unit": "Unit Name",
+        "deskripsi": "Description",
+        "is_active": {
+            "name": "Status",
+
+            "value": {
+                "1": "Active",
+                "0": "Inactive"
+            }
+        },
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "kode_unit": {
+            "label": "Unit Code",
+            "placeholder": "Enter unit code"
+        },
+        "nama_unit": {
+            "label": "Unit Name",
+            "placeholder": "Enter unit name"
+        },
+        "is_active": {
+            "label": "Status",
+            "placeholder": "Select status"
+        }
+    }
+}

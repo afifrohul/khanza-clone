@@ -1,0 +1,51 @@
+{
+    "name": "Poli",
+
+    "pages": {
+        "index": {
+            "title": "Poli",
+            "description": "Kelola data poli.",
+            "searchPlaceholder": "Cari berdasarkan nama unit..."
+        },
+        "create": {
+            "title": "Tambah Poli",
+            "description": "Tambahkan data poli baru."
+        },
+        "edit": {
+            "title": "Ubah Poli",
+            "description": "Perbarui data poli."
+        }
+    },
+
+    "columns": {
+        "kode_unit": "Kode Unit",
+        "nama_unit": "Nama Unit",
+        "deskripsi": "Deskripsi",
+        "is_active": {
+            "name": "Status",
+
+            "value": {
+                "1": "Aktif",
+                "0": "Nonaktif"
+            }
+        },
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "kode_unit": {
+            "label": "Kode Unit",
+            "placeholder": "Masukkan kode unit"
+        },
+        "nama_unit": {
+            "label": "Nama Unit",
+            "placeholder": "Masukkan nama unit"
+        },
+        "is_active": {
+            "label": "Status",
+            "placeholder": "Pilih status"
+        }
+    }
+}

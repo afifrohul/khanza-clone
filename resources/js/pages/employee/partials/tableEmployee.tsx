@@ -174,7 +174,7 @@ export default function TableEmployee({
                 </div>
             ),
             cell: ({ row }) =>
-                row.original.is_active === 1 ? (
+                row.original.is_active == 1 ? (
                     <SubtleBadge
                         color="teal"
                         label={t("columns.is_active.value.1")}

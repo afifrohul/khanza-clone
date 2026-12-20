@@ -70,6 +70,18 @@ export type Employee = {
     updated_at?: string;
 };
 
+export type Poly = {
+    id: number;
+    kode_unit: string;
+    nama_unit: string;
+    deskripsi: string;
+
+    is_active: boolean | number;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
 export interface Pagination<T> {
     data: T[];
     current_page: number;

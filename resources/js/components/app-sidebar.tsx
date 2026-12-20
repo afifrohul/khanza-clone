@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link } from "@inertiajs/react";
 import {
     CreditCard,
     FileUser,
@@ -11,10 +11,10 @@ import {
     UserSearch,
     WalletCards,
     Workflow,
-} from 'lucide-react';
-import AppLogo from '@/components/app-logo';
-import { NavMain } from '@/components/nav-main';
-import { NavUser } from '@/components/nav-user';
+} from "lucide-react";
+import AppLogo from "@/components/app-logo";
+import { NavMain } from "@/components/nav-main";
+import { NavUser } from "@/components/nav-user";
 import {
     Sidebar,
     SidebarContent,
@@ -23,14 +23,14 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
-import type { NavItem } from '@/types';
-import { useTranslation } from 'react-i18next';
+} from "@/components/ui/sidebar";
+import { dashboard } from "@/routes";
+import type { NavItem } from "@/types";
+import { useTranslation } from "react-i18next";
 
 const mainNavItems: NavItem[] = [
     {
-        titleKey: 'dashboard',
+        titleKey: "dashboard",
         href: dashboard(),
         icon: LayoutGrid,
     },
@@ -38,60 +38,59 @@ const mainNavItems: NavItem[] = [
 
 const masterDataNavItems: NavItem[] = [
     {
-        titleKey: 'faskesProfiles',
-        href: '/faskes-profiles',
+        titleKey: "faskesProfiles",
+        href: "/faskes-profiles",
         icon: Hospital,
     },
     {
-        titleKey: 'rolePermissions',
-        href: '/role-permissions',
+        titleKey: "rolePermissions",
+        href: "/role-permissions",
         icon: UserCog,
     },
     {
-        titleKey: 'users',
-        href: '/users',
+        titleKey: "users",
+        href: "/users",
         icon: Users,
     },
     {
-        titleKey: 'employeePositions',
-        href: '/employee-positions',
+        titleKey: "employeePositions",
+        href: "/employee-positions",
         icon: FileUser,
     },
     {
-        titleKey: 'employees',
-        href: '/employees',
+        titleKey: "employees",
+        href: "/employees",
         icon: SquareUserRound,
     },
     {
-        titleKey: 'patientCategories',
-        href: '/patien-categories',
+        titleKey: "patientCategories",
+        href: "/patient-categories",
         icon: UserSearch,
     },
     {
-        titleKey: 'polies',
-        href: '/polies',
+        titleKey: "polies",
+        href: "/polies",
         icon: Workflow,
     },
     {
-        titleKey: 'payers',
-        href: '/payers',
+        titleKey: "payers",
+        href: "/payers",
         icon: CreditCard,
     },
     {
-        titleKey: 'paymentMethods',
-        href: '/payment-method',
+        titleKey: "paymentMethods",
+        href: "/payment-methods",
         icon: WalletCards,
     },
     {
-        titleKey: 'medicines',
-        href: '/medicines',
+        titleKey: "medicines",
+        href: "/medicines",
         icon: Pill,
     },
 ];
 
 export function AppSidebar() {
-
-    const { t } = useTranslation('navigation');
+    const { t } = useTranslation("navigation");
 
     return (
         <Sidebar collapsible="icon" variant="inset">
@@ -108,8 +107,11 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} header={t('header.platform')} />
-                <NavMain items={masterDataNavItems} header={t('header.master')} />
+                <NavMain items={mainNavItems} header={t("header.platform")} />
+                <NavMain
+                    items={masterDataNavItems}
+                    header={t("header.master")}
+                />
             </SidebarContent>
 
             <SidebarFooter>
