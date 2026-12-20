@@ -1,0 +1,33 @@
+{
+    "name": "Payment Method",
+
+    "pages": {
+        "index": {
+            "title": "Payment Methods",
+            "description": "Manage payment data.",
+            "searchPlaceholder": "Search by payment name..."
+        },
+        "create": {
+            "title": "Create Payment Method",
+            "description": "Add a new payment."
+        },
+        "edit": {
+            "title": "Edit Payment",
+            "description": "Update payment data."
+        }
+    },
+
+    "columns": {
+        "name": "Payment Method Name",
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "name": {
+            "label": "Name",
+            "placeholder": "Enter name"
+        }
+    }
+}

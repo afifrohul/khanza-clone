@@ -1,0 +1,33 @@
+{
+    "name": "Metode Pembayaran",
+
+    "pages": {
+        "index": {
+            "title": "Metoda Pembayaran",
+            "description": "Kelola data metode pembayaran.",
+            "searchPlaceholder": "Cari berdasarkan nama metode pembayaran..."
+        },
+        "create": {
+            "title": "Tambah Metode Pembayaran",
+            "description": "Tambahkan data metode pembayaran baru."
+        },
+        "edit": {
+            "title": "Ubah Metode Pembayaran",
+            "description": "Perbarui data metode pembayaran."
+        }
+    },
+
+    "columns": {
+        "name": "Nama Metode Pembayaran",
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "name": {
+            "label": "Nama",
+            "placeholder": "Masukkan nama"
+        }
+    }
+}

@@ -82,6 +82,31 @@ export type Poly = {
     updated_at?: string;
 };
 
+export type PaymentMethod = {
+    id: number;
+    name: string;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type Payer = {
+    id: number;
+    name: string;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
+export type Medicine = {
+    id: number;
+    name: string;
+    unit: string;
+
+    created_at?: string;
+    updated_at?: string;
+}
+
 export interface Pagination<T> {
     data: T[];
     current_page: number;

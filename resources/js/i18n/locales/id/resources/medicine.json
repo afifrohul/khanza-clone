@@ -1,0 +1,38 @@
+{
+    "name": "Obat",
+
+    "pages": {
+        "index": {
+            "title": "Obat",
+            "description": "Kelola data obat.",
+            "searchPlaceholder": "Cari berdasarkan nama obat..."
+        },
+        "create": {
+            "title": "Tambah Obat",
+            "description": "Tambahkan data obat baru."
+        },
+        "edit": {
+            "title": "Ubah Obat",
+            "description": "Perbarui data obat."
+        }
+    },
+
+    "columns": {
+        "name": "Nama Obat",
+        "unit": "Unit",
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "name": {
+            "label": "Nama",
+            "placeholder": "Masukkan nama"
+        },
+        "unit": {
+            "label": "Unit",
+            "placeholder": "Masukkan unit"
+        }
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "name": "Medicine",
+
+    "pages": {
+        "index": {
+            "title": "Medicines",
+            "description": "Manage medicine data.",
+            "searchPlaceholder": "Search by medicine name..."
+        },
+        "create": {
+            "title": "Create Medicine",
+            "description": "Add a new medicine."
+        },
+        "edit": {
+            "title": "Edit Medicine",
+            "description": "Update medicine data."
+        }
+    },
+
+    "columns": {
+        "name": "Medicine Name",
+        "unit": "Unit",
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "name": {
+            "label": "Name",
+            "placeholder": "Enter name"
+        },
+        "unit": {
+            "label": "Unit",
+            "placeholder": "Enter unit"
+        }
+    }
+}

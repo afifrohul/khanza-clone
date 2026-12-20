@@ -1,0 +1,33 @@
+{
+    "name": "Penjamin",
+
+    "pages": {
+        "index": {
+            "title": "Penjamin",
+            "description": "Kelola data penjamin.",
+            "searchPlaceholder": "Cari berdasarkan nama penjamin..."
+        },
+        "create": {
+            "title": "Tambah Penjamin",
+            "description": "Tambahkan data penjamin baru."
+        },
+        "edit": {
+            "title": "Ubah Penjamin",
+            "description": "Perbarui data penjamin."
+        }
+    },
+
+    "columns": {
+        "name": "Nama Penjamin",
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "name": {
+            "label": "Nama",
+            "placeholder": "Masukkan nama"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "name": "Payer",
+
+    "pages": {
+        "index": {
+            "title": "Payers",
+            "description": "Manage payer data.",
+            "searchPlaceholder": "Search by payer name..."
+        },
+        "create": {
+            "title": "Create Payer",
+            "description": "Add a new payer."
+        },
+        "edit": {
+            "title": "Edit Payer",
+            "description": "Update payer data."
+        }
+    },
+
+    "columns": {
+        "name": "Payer Name",
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "name": {
+            "label": "Name",
+            "placeholder": "Enter name"
+        }
+    }
+}
