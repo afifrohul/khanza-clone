@@ -5,7 +5,7 @@
         "index": {
             "title": "Metoda Pembayaran",
             "description": "Kelola data metode pembayaran.",
-            "searchPlaceholder": "Cari berdasarkan nama metode pembayaran..."
+            "searchPlaceholder": "Cari berdasarkan nama..."
         },
         "create": {
             "title": "Tambah Metode Pembayaran",

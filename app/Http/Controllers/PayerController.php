@@ -10,7 +10,7 @@ use Inertia\Inertia;
 
 class PayerController extends Controller
 {
-        private function message(string $key): string
+    private function message(string $key): string
     {
         return __('messages/crud.'.$key, [
             'resource' => Str::lower(
