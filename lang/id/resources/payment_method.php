@@ -4,6 +4,6 @@ return [
     'name' => 'Metode Pembayaran',
 
     'attributes' => [
-        'name' => 'Name',
+        'name' => 'Nama',
     ],
 ];

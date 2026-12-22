@@ -1,0 +1,33 @@
+{
+    "name": "Kategori Pasien",
+
+    "pages": {
+        "index": {
+            "title": "Kategori Pasien",
+            "description": "Kelola data kategori pasien.",
+            "searchPlaceholder": "Cari berdasarkan nama..."
+        },
+        "create": {
+            "title": "Tambah Kategori Pasien",
+            "description": "Tambahkan data kategori pasien baru."
+        },
+        "edit": {
+            "title": "Ubah Kategori Pasien",
+            "description": "Perbarui data kategori pasien."
+        }
+    },
+
+    "columns": {
+        "name": "Nama Kategori Pasien",
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "name": {
+            "label": "Nama",
+            "placeholder": "Masukkan nama"
+        }
+    }
+}

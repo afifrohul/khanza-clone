@@ -3,7 +3,7 @@
 
     "pages": {
         "index": {
-            "title": "Metoda Pembayaran",
+            "title": "Metode Pembayaran",
             "description": "Kelola data metode pembayaran.",
             "searchPlaceholder": "Cari berdasarkan nama..."
         },

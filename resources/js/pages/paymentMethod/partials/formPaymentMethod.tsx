@@ -1,4 +1,4 @@
-import type { EmployeePosition, Payer, Poly } from "../../../types/data";
+import type { PaymentMethod } from "../../../types/data";
 import { Button } from "@/components/ui/button";
 import {
     Field,
@@ -11,7 +11,7 @@ import { router, useForm } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
 
 interface FormPaymentMethodProps {
-    initialData?: Payer;
+    initialData?: PaymentMethod;
     method?: "post" | "put";
     submitUrl: string;
 }

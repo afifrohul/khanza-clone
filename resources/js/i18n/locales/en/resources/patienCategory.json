@@ -1,0 +1,33 @@
+{
+    "name": "Patient Category",
+
+    "pages": {
+        "index": {
+            "title": "Patient Categories",
+            "description": "Manage patient category data.",
+            "searchPlaceholder": "Search by patient category name..."
+        },
+        "create": {
+            "title": "Create Patient Category",
+            "description": "Add a new patient category."
+        },
+        "edit": {
+            "title": "Edit Payment",
+            "description": "Update patient category data."
+        }
+    },
+
+    "columns": {
+        "name": "Patient Category Name",
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "name": {
+            "label": "Name",
+            "placeholder": "Enter name"
+        }
+    }
+}

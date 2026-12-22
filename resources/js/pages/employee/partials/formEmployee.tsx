@@ -70,7 +70,7 @@ export function FormEmployee({
         } else {
             put(submitUrl);
         }
-    };  
+    };
 
     return (
         <form onSubmit={handleSubmit}>

@@ -4,16 +4,16 @@
     "pages": {
         "index": {
             "title": "Payment Methods",
-            "description": "Manage payment data.",
-            "searchPlaceholder": "Search by payment name..."
+            "description": "Manage payment method data.",
+            "searchPlaceholder": "Search by payment method name..."
         },
         "create": {
             "title": "Create Payment Method",
-            "description": "Add a new payment."
+            "description": "Add a new payment method."
         },
         "edit": {
             "title": "Edit Payment",
-            "description": "Update payment data."
+            "description": "Update payment method data."
         }
     },
 

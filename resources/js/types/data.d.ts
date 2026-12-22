@@ -70,6 +70,14 @@ export type Employee = {
     updated_at?: string;
 };
 
+export type PatientCategory = {
+    id: number;
+    name: string;
+
+    created_at?: string;
+    updated_at?: string;
+};
+
 export type Poly = {
     id: number;
     kode_unit: string;
@@ -105,7 +113,7 @@ export type Medicine = {
 
     created_at?: string;
     updated_at?: string;
-}
+};
 
 export interface Pagination<T> {
     data: T[];
