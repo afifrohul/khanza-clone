@@ -18,6 +18,12 @@ class PolySeeder extends Seeder
                 'nama_unit' => 'POLI UMUM',
                 'deskripsi' => '',
                 'is_active' => true
+            ],
+            [
+                'kode_unit' => 'GIGI',
+                'nama_unit' => 'POLI GIGI',
+                'deskripsi' => '',
+                'is_active' => false
             ]
         ];
 
