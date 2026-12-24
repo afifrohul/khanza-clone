@@ -30,8 +30,8 @@ export default function Index({ polies, filters }: PolyIndexProps) {
 Index.layout = {
     breadcrumbs: [
         {
-            title: "resources/payer:pages.index.title",
-            href: "/payers",
+            title: "resources/poly:pages.index.title",
+            href: "/polies",
         },
     ],
 };

@@ -1,4 +1,4 @@
-import type { EmployeePosition, Poly } from "../../../types/data";
+import type { Poly } from "../../../types/data";
 import { Button } from "@/components/ui/button";
 import {
     Field,
