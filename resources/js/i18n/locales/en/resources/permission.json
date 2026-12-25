@@ -1,0 +1,34 @@
+{
+    "name": "Permission",
+
+    "pages": {
+        "index": {
+            "title": "Permissions",
+            "description": "Manage permission data.",
+            "searchPlaceholder": "Search by permission name..."
+        },
+        "create": {
+            "title": "Create Permission",
+            "description": "Add a new permission."
+        },
+        "edit": {
+            "title": "Edit Permission",
+            "description": "Update permission data."
+        }
+    },
+
+    "columns": {
+        "name": "Permission Name",
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "name": {
+            "label": "Name",
+            "placeholder": "Enter name",
+            "description": "Choose a unique permission name using the “resource.action” format. Example: post.create"
+        }
+    }
+}

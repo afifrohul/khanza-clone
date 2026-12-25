@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
             PaymentMethodSeeder::class,
             PolySeeder::class,
             EmployeePositionSeeder::class,
-            RoleSeeder::class,
+            RoleAndPermissionSeeder::class,
             UserSeeder::class,
             EmployeeSeeder::class,
             EmployeeMedicalPersonnelSeeder::class,

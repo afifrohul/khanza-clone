@@ -1,0 +1,33 @@
+{
+    "name": "Peran",
+
+    "pages": {
+        "index": {
+            "title": "Peran",
+            "description": "Kelola data peran.",
+            "searchPlaceholder": "Cari berdasarkan nama peran..."
+        },
+        "create": {
+            "title": "Tambah Peran",
+            "description": "Tambahkan data peran baru."
+        },
+        "edit": {
+            "title": "Ubah Peran",
+            "description": "Perbarui data peran."
+        }
+    },
+
+    "columns": {
+        "name": "Nama Peran",
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "name": {
+            "label": "Nama",
+            "placeholder": "Masukkan nama"
+        }
+    }
+}

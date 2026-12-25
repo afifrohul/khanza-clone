@@ -1,0 +1,34 @@
+{
+    "name": "Hak Akses",
+
+    "pages": {
+        "index": {
+            "title": "Hak Akses",
+            "description": "Kelola data hak akses.",
+            "searchPlaceholder": "Cari berdasarkan nama hak akses..."
+        },
+        "create": {
+            "title": "Tambah Hak Akses",
+            "description": "Tambahkan data hak akses baru."
+        },
+        "edit": {
+            "title": "Ubah Hak Akses",
+            "description": "Perbarui data hak akses."
+        }
+    },
+
+    "columns": {
+        "name": "Nama Hak Akses",
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "name": {
+            "label": "Nama",
+            "placeholder": "Masukkan nama",
+            "description": "Pilih nama hak akses yang unik dengan menggunakan format “resource.action”. Contoh: post.create"
+        }
+    }
+}

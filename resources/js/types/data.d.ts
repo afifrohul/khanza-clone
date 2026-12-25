@@ -15,6 +15,16 @@ export type FaskesProfile = {
     updated_at?: string;
 };
 
+export type Permission = {
+    id: number;
+    name: string;
+};
+
+export type Role = {
+    id: number;
+    name: string;
+};
+
 export type User = {
     id: number;
     name: string;

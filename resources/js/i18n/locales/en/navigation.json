@@ -6,7 +6,8 @@
 
     "dashboard": "Dashboard",
     "faskesProfiles": "Faskes Profile",
-    "rolePermissions": "Role & Permission",
+    "permissions": "Permission",
+    "roles": "Role",
     "users": "User",
     "employeePositions": "Employee Position",
     "employees": "Employee",

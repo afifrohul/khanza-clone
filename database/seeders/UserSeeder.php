@@ -14,6 +14,13 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        $superadmin = User::factory()->create(
+            [
+                'email' => 'superadmin@example.com',
+            ]
+        );
+        $superadmin->assignRole('Superadmin');
+
         $admin = User::factory()->create(
             [
                 'email' => 'admin@example.com',

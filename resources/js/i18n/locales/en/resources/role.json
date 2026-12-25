@@ -1,0 +1,33 @@
+{
+    "name": "Role",
+
+    "pages": {
+        "index": {
+            "title": "Roles",
+            "description": "Manage role data.",
+            "searchPlaceholder": "Search by role name..."
+        },
+        "create": {
+            "title": "Create Role",
+            "description": "Add a new role."
+        },
+        "edit": {
+            "title": "Edit Role",
+            "description": "Update role data."
+        }
+    },
+
+    "columns": {
+        "name": "Role Name",
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "name": {
+            "label": "Name",
+            "placeholder": "Enter name"
+        }
+    }
+}

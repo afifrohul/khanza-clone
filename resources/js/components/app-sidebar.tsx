@@ -1,5 +1,6 @@
 import { Link } from "@inertiajs/react";
 import {
+    Cog,
     CreditCard,
     FileUser,
     Hospital,
@@ -43,8 +44,13 @@ const masterDataNavItems: NavItem[] = [
         icon: Hospital,
     },
     {
-        titleKey: "rolePermissions",
-        href: "/role-permissions",
+        titleKey: "permissions",
+        href: "/permissions",
+        icon: Cog,
+    },
+    {
+        titleKey: "roles",
+        href: "/roles",
         icon: UserCog,
     },
     {

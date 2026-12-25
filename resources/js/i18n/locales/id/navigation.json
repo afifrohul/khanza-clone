@@ -6,7 +6,8 @@
 
     "dashboard": "Dasbor",
     "faskesProfiles": "Profil Faskes",
-    "rolePermissions": "Peran & Hak Akses",
+    "permissions": "Hak Akses",
+    "roles": "Peran",
     "users": "Pengguna",
     "employeePositions": "Jabatan Pegawai",
     "employees": "Pegawai",
