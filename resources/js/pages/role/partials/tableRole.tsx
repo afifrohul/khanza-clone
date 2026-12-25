@@ -13,6 +13,7 @@ import {
     InputGroupInput,
 } from "../../../components/ui/input-group";
 import {
+    Cog,
     FilePen,
     Hash,
     PenLine,
@@ -92,11 +93,16 @@ export default function TablePayer({
         },
         {
             accessorKey: "permissions",
-            header: "Permissions",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Cog className="w-4 h-4" />
+                    <p>{t("columns.permission")}</p>
+                </div>
+            ),
             cell: ({ row }) => (
                 <div>
                     {row.original.name === "Superadmin"
-                        ? "all permissions"
+                        ? t("superadmin")
                         : null}
                     {row.original.permissions?.map((item) => (
                         <p key={item}>{item}</p>

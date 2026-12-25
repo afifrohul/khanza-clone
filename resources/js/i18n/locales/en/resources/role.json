@@ -1,5 +1,6 @@
 {
     "name": "Role",
+    "superadmin": "All permission",
 
     "pages": {
         "index": {
@@ -19,6 +20,7 @@
 
     "columns": {
         "name": "Role Name",
+        "permission": "Permission",
         "created_at": "Created At",
         "updated_at": "Last Updated",
         "action": "Action"

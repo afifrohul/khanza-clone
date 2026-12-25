@@ -1,5 +1,6 @@
 {
     "name": "Peran",
+    "superadmin": "Semua hak akses",
 
     "pages": {
         "index": {
@@ -19,6 +20,7 @@
 
     "columns": {
         "name": "Nama Peran",
+        "permission": "Hak Akses",
         "created_at": "Tanggal Dibuat",
         "updated_at": "Terakhir Diperbarui",
         "action": "Aksi"
