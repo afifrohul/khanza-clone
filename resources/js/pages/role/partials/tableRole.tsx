@@ -1,5 +1,5 @@
 import { tableFeatures, type ColumnDef } from "@tanstack/react-table";
-import type { Pagination, Permission } from "../../../types/data";
+import type { Pagination, Permission, Role } from "../../../types/data";
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import { router } from "@inertiajs/react";
@@ -12,12 +12,20 @@ import {
     InputGroupAddon,
     InputGroupInput,
 } from "../../../components/ui/input-group";
-import { FilePen, Hash, Search, SquareMousePointer } from "lucide-react";
+import {
+    FilePen,
+    Hash,
+    PenLine,
+    Search,
+    SquareMousePointer,
+    SquarePlus,
+} from "lucide-react";
 import { Separator } from "../../../components/ui/separator";
 import { useTranslation } from "react-i18next";
+import { format } from "date-fns";
 
-interface TablePermissionProps {
-    paginationData: Pagination<Permission>;
+interface TableRoleProps {
+    paginationData: Pagination<Role>;
     filters: {
         search: string;
         perPage: number;
@@ -29,7 +37,7 @@ const features = tableFeatures({});
 export default function TablePayer({
     paginationData,
     filters,
-}: TablePermissionProps) {
+}: TableRoleProps) {
     const data = paginationData?.data;
 
     const [search, setSearch] = useState(filters.search);
@@ -56,7 +64,9 @@ export default function TablePayer({
 
     const { t } = useTranslation("resources/role");
 
-    const columns: ColumnDef<typeof features, Permission>[] = [
+    console.log(data);
+
+    const columns: ColumnDef<typeof features, Role>[] = [
         {
             id: "number",
             header: () => (
@@ -79,6 +89,42 @@ export default function TablePayer({
                 </div>
             ),
             cell: (info) => info.getValue(),
+        },
+        {
+            accessorKey: "permissions",
+            header: "Permissions",
+            cell: ({ row }) => (
+                <div>
+                    {row.original.name === "Superadmin"
+                        ? "all permissions"
+                        : null}
+                    {row.original.permissions?.map((item) => (
+                        <p key={item}>{item}</p>
+                    ))}
+                </div>
+            ),
+        },
+        {
+            accessorKey: "created_at",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <SquarePlus className="w-4 h-4" />
+                    <p>{t("columns.created_at")}</p>
+                </div>
+            ),
+            cell: (info) =>
+                format(info.getValue() as Date, "dd MMMM yyyy - HH.mm.ss"),
+        },
+        {
+            accessorKey: "updated_at",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <PenLine className="w-4 h-4" />
+                    <p>{t("columns.updated_at")}</p>
+                </div>
+            ),
+            cell: (info) =>
+                format(info.getValue() as Date, "dd MMMM yyyy - HH.mm.ss"),
         },
         {
             id: "actions",

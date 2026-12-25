@@ -12,9 +12,17 @@ import {
     InputGroupAddon,
     InputGroupInput,
 } from "../../../components/ui/input-group";
-import { FilePen, Hash, Search, SquareMousePointer } from "lucide-react";
+import {
+    FilePen,
+    Hash,
+    PenLine,
+    Search,
+    SquareMousePointer,
+    SquarePlus,
+} from "lucide-react";
 import { Separator } from "../../../components/ui/separator";
 import { useTranslation } from "react-i18next";
+import { format } from "date-fns";
 
 interface TablePermissionProps {
     paginationData: Pagination<Permission>;
@@ -79,6 +87,28 @@ export default function TablePermission({
                 </div>
             ),
             cell: (info) => info.getValue(),
+        },
+        {
+            accessorKey: "created_at",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <SquarePlus className="w-4 h-4" />
+                    <p>{t("columns.created_at")}</p>
+                </div>
+            ),
+            cell: (info) =>
+                format(info.getValue() as Date, "dd MMMM yyyy - HH.mm.ss"),
+        },
+        {
+            accessorKey: "updated_at",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <PenLine className="w-4 h-4" />
+                    <p>{t("columns.updated_at")}</p>
+                </div>
+            ),
+            cell: (info) =>
+                format(info.getValue() as Date, "dd MMMM yyyy - HH.mm.ss"),
         },
         {
             id: "actions",

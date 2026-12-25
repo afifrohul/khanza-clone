@@ -18,11 +18,19 @@ export type FaskesProfile = {
 export type Permission = {
     id: number;
     name: string;
+
+    created_at?: string;
+    updated_at?: string;
 };
 
 export type Role = {
     id: number;
     name: string;
+
+    permissions: string[];
+
+    created_at?: string;
+    updated_at?: string;
 };
 
 export type User = {

@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Role;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
-
 
 class RoleController extends Controller
 {
@@ -35,7 +34,7 @@ class RoleController extends Controller
             $perPage = $request->input('perPage', 10);
             $search = $request->input('search', '');
 
-            $raw_roles = Role::query();
+            $raw_roles = Role::with(['permissions:id,name,created_at,updated_at'])->select('id', 'name', 'created_at', 'updated_at');
 
             if ($search != '') {
                 $raw_roles->whereRaw(
@@ -47,6 +46,17 @@ class RoleController extends Controller
             $roles = (clone $raw_roles)
                 ->paginate($perPage)
                 ->withQueryString();
+
+            $roles->through(function ($role) {
+                return [
+                    'id' => $role->id,
+                    'name' => $role->name,
+                    'created_at' => $role->created_at,
+                    'updated_at' => $role->updated_at,
+                    'permissions' => $role->permissions?->pluck('name')->toArray(),
+                    'permissions_updated_at' => $role->permissions?->max('updated_at') ?? $role->updated_at,
+                ];
+            });
 
             $filters = [
                 'search' => $search,
