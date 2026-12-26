@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\DashboardController;
 
 use App\Http\Controllers\FaskesProfileController;
 use App\Http\Controllers\EmployeePositionController;
@@ -23,7 +24,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/locale', [LocaleController::class, 'update'])
         ->name('locale.update');
 
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/faskes-profiles', [FaskesProfileController::class, 'index'])->name('faskes-profiles.index');
     Route::get('/faskes-profiles/{id}/edit', [FaskesProfileController::class, 'edit'])->name('faskes-profiles.edit');
