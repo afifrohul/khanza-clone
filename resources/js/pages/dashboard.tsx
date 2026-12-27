@@ -1,13 +1,13 @@
 import { Head, usePage } from "@inertiajs/react";
-import { PlaceholderPattern } from "@/components/ui/placeholder-pattern";
 import { dashboard } from "@/routes";
-import { Button } from "../components/ui/button";
-import type { SharedData } from "../types";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import type { User } from "../types/data";
 import { MdOutlineWavingHand } from "react-icons/md";
-import { Clock } from "lucide-react";
+import { Calendar, Clock } from "lucide-react";
+import { format } from "date-fns";
+import { id } from "date-fns/locale";
+import type { SharedData } from "../types";
 
 interface DashboardProps {
     user: User;
@@ -15,7 +15,7 @@ interface DashboardProps {
 
 export default function Dashboard({ user }: DashboardProps) {
     const { locale } = usePage<SharedData>().props;
-    const { t, i18n } = useTranslation(["common", "navigation"]);
+    const { t } = useTranslation(["dashboard", "navigation"]);
 
     const [time, setTime] = useState(new Date());
 
@@ -28,6 +28,7 @@ export default function Dashboard({ user }: DashboardProps) {
         // Cleanup interval on component unmount
         return () => clearInterval(intervalId);
     }, []);
+
     const formatTime = (date: Date) => {
         const hours = date.getHours().toString().padStart(2, "0");
         const minutes = date.getMinutes().toString().padStart(2, "0");
@@ -35,22 +36,40 @@ export default function Dashboard({ user }: DashboardProps) {
         return `${hours}.${minutes}.${seconds}`;
     };
 
+    console.log(locale);
+
     return (
         <>
             <Head title={t("navigation:dashboard")} />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid grid-cols-2 gap-4 items-center">
-                    <div className="border p-2 flex items-center gap-2 justify-center">
+                <div className="flex gap-4 items-center">
+                    <div className="border p-2 flex items-center gap-2 flex-1">
                         <MdOutlineWavingHand />
                         <p className="text-sm ">
-                            Welcome to dashboard! Good to se you, {user.name}
+                            {t("dashboard:greetings")}, {user.name}
                         </p>
                     </div>
-                    <div className="border p-2 flex items-center gap-2 justify-center">
-                         <Clock className="w-4 h-4"/>
-                        <p className="font-mono text-sm text-muted-foreground">
-                            {formatTime(time)} (UTC +07.00)
-                        </p>
+                    <div className="flex gap-4 items-center">
+                        <div className="border p-2 flex items-center gap-2 justify-center">
+                            <Calendar className="w-4 h-4" />
+                            {locale == "id" ? (
+                                <p className="font-mono text-sm text-muted-foreground">
+                                    {format(new Date(), "dd MMMM yyyy", {
+                                        locale: id,
+                                    })}
+                                </p>
+                            ) : (
+                                <p className="font-mono text-sm text-muted-foreground">
+                                    {format(new Date(), "dd MMMM yyyy")}
+                                </p>
+                            )}
+                        </div>
+                        <div className="border p-2 flex items-center gap-2 justify-center">
+                            <Clock className="w-4 h-4" />
+                            <p className="font-mono text-sm text-muted-foreground">
+                                {formatTime(time)} (UTC +07.00)
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

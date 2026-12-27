@@ -2,7 +2,7 @@ import { tableFeatures, type ColumnDef } from "@tanstack/react-table";
 import type { Pagination, Permission, Role } from "../../../types/data";
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
-import { router } from "@inertiajs/react";
+import { router, usePage } from "@inertiajs/react";
 import EditButton from "../../../components/button/edit-button";
 import DeleteButton from "../../../components/button/delete-button";
 import DataTable from "../../../components/data-table";
@@ -24,6 +24,8 @@ import {
 import { Separator } from "../../../components/ui/separator";
 import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
+import type { SharedData } from "../../../types";
+import { id } from "date-fns/locale";
 
 interface TableRoleProps {
     paginationData: Pagination<Role>;
@@ -39,6 +41,7 @@ export default function TablePayer({
     paginationData,
     filters,
 }: TableRoleProps) {
+    const { locale } = usePage<SharedData>().props;
     const data = paginationData?.data;
 
     const [search, setSearch] = useState(filters.search);
@@ -119,7 +122,16 @@ export default function TablePayer({
                 </div>
             ),
             cell: (info) =>
-                format(info.getValue() as Date, "dd MMMM yyyy - HH.mm.ss"),
+                locale == "id"
+                    ? format(
+                          info.getValue() as Date,
+                          "dd MMMM yyyy - HH.mm.ss",
+                          { locale: id },
+                      )
+                    : format(
+                          info.getValue() as Date,
+                          "dd MMMM yyyy - HH.mm.ss",
+                      ),
         },
         {
             accessorKey: "updated_at",
