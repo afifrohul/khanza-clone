@@ -91,6 +91,7 @@ export default function DataTable<
                                                         ? header.column.getToggleSortingHandler()
                                                         : undefined
                                                 }
+                                                className="flex gap-2 items-center"
                                             >
                                                 <table.FlexRender
                                                     header={header}
