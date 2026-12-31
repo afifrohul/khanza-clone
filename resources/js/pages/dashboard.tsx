@@ -54,13 +54,13 @@ export default function Dashboard({ user }: DashboardProps) {
                             <Calendar className="w-4 h-4" />
                             {locale == "id" ? (
                                 <p className="font-mono text-sm text-muted-foreground">
-                                    {format(new Date(), "dd MMMM yyyy", {
+                                    {format(new Date(), "eeee, dd MMMM yyyy", {
                                         locale: id,
                                     })}
                                 </p>
                             ) : (
                                 <p className="font-mono text-sm text-muted-foreground">
-                                    {format(new Date(), "dd MMMM yyyy")}
+                                    {format(new Date(), "eeee, dd MMMM yyyy")}
                                 </p>
                             )}
                         </div>
