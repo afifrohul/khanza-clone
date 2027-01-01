@@ -12,12 +12,18 @@ import {
 import {
     AtSign,
     CaseSensitive,
+    CircleSmall,
+    Cog,
     Hash,
     Search,
     SquareMousePointer,
 } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import { Separator } from "../../../components/ui/separator";
+import SubtleBadge from "../../../components/subtle-badge";
+import { useTranslation } from "react-i18next";
+import EditButton from "../../../components/button/edit-button";
+import DeleteButton from "../../../components/button/delete-button";
 
 interface TableUserProps {
     paginationData: Pagination<User>;
@@ -54,6 +60,8 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
         );
     };
 
+    const { t } = useTranslation("resources/user");
+
     const columns: ColumnDef<typeof features, User>[] = [
         {
             id: "number",
@@ -73,7 +81,7 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
             header: () => (
                 <div className="flex items-center gap-1">
                     <CaseSensitive className="w-4 h-4" />
-                    <p>Nama</p>
+                    <p>{t("columns.name")}</p>
                 </div>
             ),
             cell: (info) => info.getValue(),
@@ -83,26 +91,44 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
             header: () => (
                 <div className="flex items-center gap-1">
                     <AtSign className="w-4 h-4" />
-                    <p>Email</p>
+                    <p>{t("columns.email")}</p>
                 </div>
             ),
             cell: (info) => info.getValue(),
+        },
+        {
+            accessorKey: "roles",
+            header: () => (
+                <div className="flex items-center gap-1">
+                    <Cog className="w-4 h-4" />
+                    <p>{t("columns.roles")}</p>
+                </div>
+            ),
+            cell: ({ row }) => (
+                <div className="">
+                    {row.original.roles?.map((item) => (
+                        <SubtleBadge
+                            key={item.name}
+                            color="teal"
+                            label={item.name}
+                            icon={<CircleSmall className="h-3 w-3" />}
+                        />
+                    ))}
+                </div>
+            ),
         },
         {
             id: "actions",
             header: () => (
                 <div className="flex items-center gap-1">
                     <SquareMousePointer className="w-4 h-4" />
-                    <p>Aksi</p>
+                    <p>{t("columns.action")}</p>
                 </div>
             ),
-            cell: () => (
+            cell: ({ row }) => (
                 <div className="flex justify-start gap-2">
-                    {/* <EditButton url={`/users/${row.original.id}/edit`} />
-                    <DeleteButton
-                        url={`/users/${row.original.id}`}
-                        confirmMessage="Apakah Anda yakin ingin menghapus pengguna ini?"
-                    /> */}
+                    <EditButton url={`/users/${row.original.id}/edit`} />
+                    <DeleteButton url={`/users/${row.original.id}`} />
                 </div>
             ),
         },
@@ -110,12 +136,17 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
     return (
         <div className="flex flex-col gap-4 border p-4">
             <div className="flex flex-col gap-4">
-                <p className="font-medium">Daftar Pengguna</p>
+                <div className="space-y-0.5">
+                    <p className="font-medium">{t("pages.index.title")}</p>
+                    <p className="text-xs text-muted-foreground">
+                        {t("pages.index.description")}
+                    </p>
+                </div>
                 <Separator />
                 <div className="flex items-center gap-4 justify-between w-full">
                     <InputGroup className="max-w-xs">
                         <InputGroupInput
-                            placeholder="Cari berdasarkan nama..."
+                            placeholder={t("pages.index.searchPlaceholder")}
                             className="w-64"
                             onChange={(e) => {
                                 const value = e.target.value;
@@ -133,7 +164,7 @@ export default function TableUser({ paginationData, filters }: TableUserProps) {
                         size="sm"
                         onClick={() => router.get("/users/create")}
                     >
-                        Tambah Pengguna
+                        {t("pages.create.title")}
                     </Button>
                 </div>
             </div>

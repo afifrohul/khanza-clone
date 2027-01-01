@@ -68,8 +68,6 @@ export default function TablePayer({
 
     const { t } = useTranslation("resources/role");
 
-    console.log(data);
-
     const columns: ColumnDef<typeof features, Role>[] = [
         {
             id: "number",

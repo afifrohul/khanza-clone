@@ -1,0 +1,47 @@
+{
+    "name": "Pengguna",
+
+    "pages": {
+        "index": {
+            "title": "Pengguna",
+            "description": "Kelola data pengguna.",
+            "searchPlaceholder": "Cari berdasarkan nama..."
+        },
+        "create": {
+            "title": "Tambah Pengguna",
+            "description": "Tambahkan data pengguna baru."
+        },
+        "edit": {
+            "title": "Ubah Pengguna",
+            "description": "Perbarui data pengguna."
+        }
+    },
+
+    "columns": {
+        "name": "Nama",
+        "email": "Email",
+        "roles": "Peran",
+        "created_at": "Tanggal Dibuat",
+        "updated_at": "Terakhir Diperbarui",
+        "action": "Aksi"
+    },
+
+    "form": {
+        "name": {
+            "label": "Nama",
+            "placeholder": "Masukkan nama"
+        },
+        "email": {
+            "label": "Email",
+            "placeholder": "Masukkan email"
+        },
+        "password": {
+            "label": "Password",
+            "placeholder": "Masukkan password"
+        },
+        "roles": {
+            "label": "Peran",
+            "placeholder": "Pilih peran"
+        }
+    }
+}

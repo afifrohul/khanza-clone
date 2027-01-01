@@ -1,0 +1,47 @@
+{
+    "name": "User",
+
+    "pages": {
+        "index": {
+            "title": "Users",
+            "description": "Manage user data.",
+            "searchPlaceholder": "Search by name..."
+        },
+        "create": {
+            "title": "Create User",
+            "description": "Add a new user."
+        },
+        "edit": {
+            "title": "Edit User",
+            "description": "Update user data."
+        }
+    },
+
+    "columns": {
+        "name": "Name",
+        "email": "Email",
+        "roles": "Roles",
+        "created_at": "Created At",
+        "updated_at": "Last Updated",
+        "action": "Action"
+    },
+
+    "form": {
+        "name": {
+            "label": "Name",
+            "placeholder": "Enter name"
+        },
+        "email": {
+            "label": "Email",
+            "placeholder": "Enter email"
+        },
+        "password": {
+            "label": "Password",
+            "placeholder": "Enter password"
+        },
+        "roles": {
+            "label": "Roles",
+            "placeholder": "Choose roles"
+        }
+    }
+}
