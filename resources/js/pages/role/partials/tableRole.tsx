@@ -121,15 +121,10 @@ export default function TablePayer({
             ),
             cell: (info) =>
                 locale == "id"
-                    ? format(
-                          info.getValue() as Date,
-                          "dd MMMM yyyy - HH.mm.ss",
-                          { locale: id },
-                      )
-                    : format(
-                          info.getValue() as Date,
-                          "dd MMMM yyyy - HH.mm.ss",
-                      ),
+                    ? format(info.getValue() as Date, "dd/MM/yyyy - HH.mm.ss", {
+                          locale: id,
+                      })
+                    : format(info.getValue() as Date, "dd/MM/yyyy - HH.mm.ss"),
         },
         {
             accessorKey: "updated_at",
@@ -140,7 +135,7 @@ export default function TablePayer({
                 </div>
             ),
             cell: (info) =>
-                format(info.getValue() as Date, "dd MMMM yyyy - HH.mm.ss"),
+                format(info.getValue() as Date, "dd/MM/yyyy - HH.mm.ss"),
         },
         {
             id: "actions",

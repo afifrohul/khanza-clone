@@ -52,9 +52,11 @@ class RoleController extends Controller
                     'id' => $role->id,
                     'name' => $role->name,
                     'created_at' => $role->created_at,
-                    'updated_at' => $role->updated_at,
+                    'updated_at' => max(
+                        $role->updated_at,
+                        $role->permissions->max('updated_at')
+                    ),
                     'permissions' => $role->permissions?->pluck('name')->toArray(),
-                    'permissions_updated_at' => $role->permissions?->max('updated_at') ?? $role->updated_at,
                 ];
             });
 

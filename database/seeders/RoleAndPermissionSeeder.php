@@ -16,6 +16,9 @@ class RoleAndPermissionSeeder extends Seeder
     {
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
         
+        Permission::create(['name' => 'faskes-profile.view']);
+        Permission::create(['name' => 'faskes-profile.update']);
+
         Permission::create(['name' => 'permission.view']);
         Permission::create(['name' => 'permission.create']);
         Permission::create(['name' => 'permission.update']);
@@ -71,6 +74,8 @@ class RoleAndPermissionSeeder extends Seeder
         Role::create(['name' => 'Superadmin']);
         Role::create(['name' => 'Admin'])
             ->givePermissionTo([
+                    'faskes-profile.view',
+                    'faskes-profile.update',
                     'permission.view',
                     'permission.create',
                     'permission.update',
