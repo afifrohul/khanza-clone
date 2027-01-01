@@ -27,7 +27,7 @@ export type Role = {
     id: number;
     name: string;
 
-    permissions: string[];
+    permissions: Permission[];
 
     created_at?: string;
     updated_at?: string;

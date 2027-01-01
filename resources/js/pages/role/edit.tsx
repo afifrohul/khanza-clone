@@ -6,9 +6,14 @@ import { FormRole } from "./partials/formRole";
 
 interface RoleEditProps {
     role: Role;
+    permissions: {
+        id: number;
+        label: string;
+        value: string;
+    }[];
 }
 
-export default function Edit({ role }: RoleEditProps) {
+export default function Edit({ role, permissions }: RoleEditProps) {
     const { t } = useTranslation("resources/role");
     return (
         <>
@@ -29,6 +34,7 @@ export default function Edit({ role }: RoleEditProps) {
                             initialData={role}
                             submitUrl={`/roles/${role.id}`}
                             method="put"
+                            permissions={permissions}
                         />
                     </div>
                 </div>

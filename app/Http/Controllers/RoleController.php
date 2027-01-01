@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Permission;
 use App\Models\Role;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
+use Illuminate\Validation\Rule;
 
 class RoleController extends Controller
 {
@@ -85,7 +87,8 @@ class RoleController extends Controller
 
     public function create()
     {
-        return Inertia::render('role/create');
+        $permissions = Permission::select('id', 'name as label', 'name as value')->get();
+        return Inertia::render('role/create', compact('permissions'));
     }
 
     public function store(Request $request)
@@ -93,6 +96,7 @@ class RoleController extends Controller
         $request->validate(
             [
                 'name' => 'required|string|unique:roles,name',
+                'permissions' => 'required'
             ],
             [],
             $this->attributes()
@@ -102,6 +106,8 @@ class RoleController extends Controller
             $role = new Role;
             $role->name = $request->name;
             $role->save();
+
+            $role->givePermissionTo($request->permissions);
 
             Inertia::flash('toast', [
                 'type' => 'success',
@@ -126,11 +132,18 @@ class RoleController extends Controller
     public function edit($id)
     {
         try {
-            $role = Role::findOrFail($id);
+            $permissions = Permission::select('id', 'name as label', 'name as value')->get();
+            $role = Role::with('permissions:id,name')->findOrFail($id);
+
+            $role = [
+                'id' => $role->id,
+                'name' => $role->name,
+                'permissions' => $role->permissions->pluck('name')->toArray()
+            ];
 
             return Inertia::render(
                 'role/edit',
-                compact('role')
+                compact('role', 'permissions')
             );
         } catch (\Exception $e) {
             Log::error(
@@ -150,7 +163,8 @@ class RoleController extends Controller
     {
         $request->validate(
             [
-                'name' => 'required|string|unique:roles,name',
+                'name' => ['required', Rule::unique('roles')->ignore($id)],
+                'permissions' => 'required'
             ],
             [],
             $this->attributes()
@@ -160,6 +174,9 @@ class RoleController extends Controller
             $role = Role::findOrFail($id);
             $role->name = $request->name;
             $role->save();
+
+            $role->syncPermissions($request->permissions);
+            $role->touch();
 
             Inertia::flash('toast', [
                 'type' => 'success',

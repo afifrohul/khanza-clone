@@ -3,7 +3,15 @@ import { Separator } from "../../components/ui/separator";
 import { useTranslation } from "react-i18next";
 import { FormRole } from "./partials/formRole";
 
-export default function Create() {
+interface UserCreateProps {
+    permissions: {
+        id: number;
+        label: string;
+        value: string;
+    }[];
+}
+
+export default function Create({ permissions }: UserCreateProps) {
     const { t } = useTranslation("resources/role");
 
     return (
@@ -21,7 +29,11 @@ export default function Create() {
                             </p>
                         </div>
                         <Separator className="my-4" />
-                        <FormRole submitUrl={`/roles`} method="post" />
+                        <FormRole
+                            submitUrl={`/roles`}
+                            method="post"
+                            permissions={permissions}
+                        />
                     </div>
                 </div>
             </div>

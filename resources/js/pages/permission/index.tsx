@@ -1,7 +1,7 @@
 import { Head } from "@inertiajs/react";
 import type { Pagination, Permission } from "../../types/data";
 import { useTranslation } from "react-i18next";
-import TablePayer from "./partials/tablePermission";
+import TablePermission from "./partials/tablePermission";
 
 interface PermissionIndexProps {
     permissions: Pagination<Permission>;
@@ -20,7 +20,7 @@ export default function Index({ permissions, filters }: PermissionIndexProps) {
 
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="border p-4">
-                    <TablePayer
+                    <TablePermission
                         paginationData={permissions}
                         filters={filters}
                     />

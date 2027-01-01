@@ -5,5 +5,6 @@ return [
 
     'attributes' => [
         'name' => 'Nama',
+        'permissions' => 'Hak Akses',
     ],
 ];

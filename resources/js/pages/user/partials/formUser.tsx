@@ -1,4 +1,4 @@
-import type { Poly, Role, User } from "../../../types/data";
+import type { User } from "../../../types/data";
 import { Button } from "@/components/ui/button";
 import {
     Field,
@@ -36,6 +36,8 @@ export function FormUser({
         password: initialData?.password || "",
         roles: initialData?.roles || ([] as string[]),
     });
+
+    console.log(data.roles)
 
     const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();

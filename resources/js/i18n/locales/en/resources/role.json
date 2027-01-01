@@ -30,6 +30,10 @@
         "name": {
             "label": "Name",
             "placeholder": "Enter name"
+        },
+        "permissions": {
+            "label": "Permissions",
+            "placeholder": "Choose permissions"
         }
     }
 }

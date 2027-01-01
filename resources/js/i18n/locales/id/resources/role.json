@@ -30,6 +30,10 @@
         "name": {
             "label": "Nama",
             "placeholder": "Masukkan nama"
+        },
+        "permissions": {
+            "label": "Hak Akses",
+            "placeholder": "Pilih hak akses"
         }
     }
 }
