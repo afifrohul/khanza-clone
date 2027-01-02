@@ -19,7 +19,7 @@ export default function Index({ polies, filters }: PolyIndexProps) {
             <Head title={t("name")} />
 
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="border p-4">
+                <div className="border p-4 bg-card">
                     <TablePoly paginationData={polies} filters={filters} />
                 </div>
             </div>

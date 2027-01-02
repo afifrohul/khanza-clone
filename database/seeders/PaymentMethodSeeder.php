@@ -28,7 +28,7 @@ class PaymentMethodSeeder extends Seeder
         ];
 
         foreach ($payment_methods as $item) {
-            \App\Models\PatientCategory::create($item);
+            \App\Models\PaymentMethod::create($item);
         }
     }
 }

@@ -6,6 +6,8 @@ import {
     ChevronDown,
     XIcon,
     WandSparkles,
+    X,
+    SquareX,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -862,7 +864,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
                                 getAllOptions().length
                             } options selected. ${placeholder}`}
                             className={cn(
-                                "flex p-1 rounded-md border min-h-10 h-auto items-center justify-between bg-inherit hover:bg-inherit [&_svg]:pointer-events-auto",
+                                "flex p-1 border border-[oklch(1 0 0 / 15%)] min-h-10 h-auto items-center justify-between bg-inherit hover:bg-inherit [&_svg]:pointer-events-auto",
                                 autoSize ? "w-auto" : "w-full",
                                 responsiveSettings.compactMode &&
                                     "min-h-8 text-sm",
@@ -955,10 +957,6 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
                                                                 <IconComponent
                                                                     className={cn(
                                                                         "h-4 w-4 mr-2",
-                                                                        responsiveSettings.compactMode &&
-                                                                            "h-3 w-3 mr-1",
-                                                                        customStyle?.iconColor &&
-                                                                            "text-current",
                                                                     )}
                                                                     {...(customStyle?.iconColor && {
                                                                         style: {
@@ -1004,15 +1002,9 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
                                                                 }
                                                             }}
                                                             aria-label={`Remove ${option.label} from selection`}
-                                                            className="ml-2 h-4 w-4 cursor-pointer hover:bg-white/20 rounded-sm p-0.5 -m-0.5 focus:outline-none focus:ring-1 focus:ring-white/50"
+                                                            className="cursor-pointer hover:bg-white/20 focus:outline-none focus:ring-1 focus:ring-white/50"
                                                         >
-                                                            <XCircle
-                                                                className={cn(
-                                                                    "h-3 w-3",
-                                                                    responsiveSettings.compactMode &&
-                                                                        "h-2.5 w-2.5",
-                                                                )}
-                                                            />
+                                                            <SquareX />
                                                         </div>
                                                     </Badge>
                                                 );
@@ -1041,15 +1033,17 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
                                                     animationDelay: `${animationConfig?.delay || 0}s`,
                                                 }}
                                             >
-                                                {`+ ${
-                                                    selectedValues.length -
-                                                    responsiveSettings.maxCount
-                                                } more`}
-                                                <XCircle
+                                                <p className="text-xs">
+                                                    {`+ ${
+                                                        selectedValues.length -
+                                                        responsiveSettings.maxCount
+                                                    } more`}
+                                                </p>
+                                                <SquareX
                                                     className={cn(
-                                                        "ml-2 h-4 w-4 cursor-pointer",
+                                                        "h-4 w-4 cursor-pointer",
                                                         responsiveSettings.compactMode &&
-                                                            "ml-1 h-3 w-3",
+                                                            "h-3 w-3",
                                                     )}
                                                     onClick={(event) => {
                                                         event.stopPropagation();
@@ -1078,7 +1072,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
                                                 }
                                             }}
                                             aria-label={`Clear all ${selectedValues.length} selected options`}
-                                            className="flex items-center justify-center h-4 w-4 mx-2 cursor-pointer text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 rounded-sm"
+                                            className="flex items-center justify-center h-4 w-4 mx-2 cursor-pointer text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1"
                                         >
                                             <XIcon className="h-4 w-4" />
                                         </div>
@@ -1094,7 +1088,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
                                 </div>
                             ) : (
                                 <div className="flex items-center justify-between w-full mx-auto">
-                                    <span className="text-sm text-muted-foreground mx-3">
+                                    <span className="text-xs text-muted-foreground mx-3">
                                         {placeholder}
                                     </span>
                                     <ChevronDown className="h-4 cursor-pointer text-muted-foreground mx-2" />
@@ -1175,7 +1169,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
                                         >
                                             <div
                                                 className={cn(
-                                                    "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                                                    "mr-2 flex h-4 w-4 items-center justify-center border border-primary",
                                                     selectedValues.length ===
                                                         getAllOptions().filter(
                                                             (opt) =>
@@ -1240,7 +1234,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
                                                     >
                                                         <div
                                                             className={cn(
-                                                                "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                                                                "mr-2 flex h-4 w-4 items-center justify-center border border-primary",
                                                                 isSelected
                                                                     ? "bg-primary text-primary-foreground"
                                                                     : "opacity-50 [&_svg]:invisible",
@@ -1297,7 +1291,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
                                                 >
                                                     <div
                                                         className={cn(
-                                                            "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                                                            "mr-2 flex h-4 w-4 items-center justify-center border border-primary",
                                                             isSelected
                                                                 ? "bg-primary text-primary-foreground"
                                                                 : "opacity-50 [&_svg]:invisible",

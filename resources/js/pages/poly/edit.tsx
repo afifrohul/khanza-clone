@@ -14,7 +14,7 @@ export default function Edit({ poly }: PolyEditProps) {
         <>
             <Head title={t("pages.edit.title")} />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="border p-4">
+                <div className="border p-4 bg-card">
                     <div>
                         <div className="space-y-0.5">
                             <p className="font-medium">

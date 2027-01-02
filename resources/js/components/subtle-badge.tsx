@@ -125,7 +125,7 @@ export default function SubtleBadge({ color, icon, label }: Props) {
 
     return (
         <div
-            className={`flex w-fit items-center gap-1 rounded border px-1 py-0.5 font-medium ${c.bg} ${c.border} ${c.text}`}
+            className={`flex w-fit items-center gap-1 border px-1 py-0.5 font-medium ${c.bg} ${c.border} ${c.text}`}
         >
             {icon}
             <p className="capitalize text-xs">{label}</p>

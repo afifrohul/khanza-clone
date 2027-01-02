@@ -43,14 +43,14 @@ export default function Dashboard({ user }: DashboardProps) {
             <Head title={t("navigation:dashboard")} />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="flex gap-4 items-center">
-                    <div className="border p-2 flex items-center gap-2 flex-1">
+                    <div className="border p-2 flex items-center gap-2 flex-1 bg-card">
                         <MdOutlineWavingHand />
                         <p className="text-sm ">
                             {t("dashboard:greetings")}, {user.name}
                         </p>
                     </div>
                     <div className="flex gap-4 items-center">
-                        <div className="border p-2 flex items-center gap-2 justify-center">
+                        <div className="border p-2 flex items-center gap-2 justify-center bg-card">
                             <Calendar className="w-4 h-4" />
                             {locale == "id" ? (
                                 <p className="font-mono text-sm text-muted-foreground">
@@ -64,7 +64,7 @@ export default function Dashboard({ user }: DashboardProps) {
                                 </p>
                             )}
                         </div>
-                        <div className="border p-2 flex items-center gap-2 justify-center">
+                        <div className="border p-2 flex items-center gap-2 justify-center bg-card">
                             <Clock className="w-4 h-4" />
                             <p className="font-mono text-sm text-muted-foreground">
                                 {formatTime(time)} (UTC +07.00)

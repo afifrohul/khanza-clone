@@ -13,7 +13,7 @@ export default function EditButton({ url, label, ...props }: EditButtonProps) {
     return (
         <Button
             size="sm"
-            variant="outline"
+            variant="secondary"
             onClick={() => router.get(url)}
             {...props}
         >

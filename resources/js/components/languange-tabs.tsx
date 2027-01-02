@@ -31,7 +31,7 @@ export default function LanguangeToggleTab({
     return (
         <div
             className={cn(
-                "inline-flex justify-between rounded-lg bg-neutral-100 p-1 dark:bg-neutral-800",
+                "inline-flex justify-between bg-neutral-100 p-1 dark:bg-neutral-800",
                 className,
             )}
             {...props}
@@ -41,7 +41,7 @@ export default function LanguangeToggleTab({
                     key={value}
                     onClick={() => changeLanguage(value)}
                     className={cn(
-                        "flex w-full items-center justify-center rounded-md px-3.5 py-1.5 transition-colors text-xs",
+                        "flex w-full items-center justify-center px-3.5 py-1.5 transition-colors text-xs",
                         locale === value
                             ? "bg-white shadow-xs dark:bg-neutral-700 dark:text-neutral-100"
                             : "text-neutral-500 hover:bg-neutral-200/60 hover:text-black dark:text-neutral-400 dark:hover:bg-neutral-700/60",

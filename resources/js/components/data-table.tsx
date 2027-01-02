@@ -139,7 +139,7 @@ export default function DataTable<
             </div>
             {pagination && (
                 <div className="flex items-center justify-between">
-                    <div className="rounded-md border p-2 text-xs">
+                    <div className="border p-2 text-xs">
                         {pagination.from! && pagination.to! > 0 ? (
                             <span className="font-medium">
                                 {pagination.from} - {pagination.to} {""}
@@ -208,7 +208,7 @@ export default function DataTable<
                                 <MdKeyboardArrowLeft />
                             </Button>
 
-                            <div className="rounded-md border px-3 py-2 text-xs">
+                            <div className="border px-3 py-2 text-xs">
                                 <span className="font-medium">
                                     {pagination.current_page} /{" "}
                                 </span>

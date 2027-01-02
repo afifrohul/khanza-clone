@@ -96,6 +96,7 @@ export function FormRole({
                             )}
                             placeholder={t("form.permissions.placeholder")}
                             maxCount={8}
+                            className=""
                         />
                         {errors.permissions && (
                             <FieldDescription className="text-xs text-destructive">

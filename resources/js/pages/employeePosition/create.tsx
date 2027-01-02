@@ -10,7 +10,7 @@ export default function Create() {
         <>
             <Head title={t("pages.create.title")} />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="border p-4">
+                <div className="border p-4 bg-card">
                     <div>
                         <div className="space-y-0.5">
                             <p className="font-medium">

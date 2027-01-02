@@ -48,7 +48,7 @@ export default function DeleteButton({
             }}
         >
             <DialogTrigger asChild>
-                <Button size="sm" variant="default" {...props}>
+                <Button size="sm" variant="destructive" {...props}>
                     {displayLabel}
                 </Button>
             </DialogTrigger>

@@ -1,6 +1,6 @@
-import { Head } from '@inertiajs/react';
-import type { FaskesProfile } from '../../types/data';
-import EditButton from '../../components/button/edit-button';
+import { Head } from "@inertiajs/react";
+import type { FaskesProfile } from "../../types/data";
+import EditButton from "../../components/button/edit-button";
 
 interface FaskesProfileIndexProps {
     faskes_profile: FaskesProfile;
@@ -11,7 +11,7 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
         <>
             <Head title="Profil Faskes" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="border p-4">
+                <div className="border p-4 bg-card">
                     <div className="flex justify-between">
                         <div>
                             <img
@@ -117,8 +117,8 @@ export default function Index({ faskes_profile }: FaskesProfileIndexProps) {
 Index.layout = {
     breadcrumbs: [
         {
-            title: 'Profil Faskes',
-            href: '/faskes-profiles',
+            title: "Profil Faskes",
+            href: "/faskes-profiles",
         },
     ],
 };
